@@ -8,6 +8,8 @@ The default file has 19,014 records for 15 October 2026. A supplied 14 October s
 
 The supplied research paper, [Agentic AI-driven autonomous decision support system for smart agriculture](https://doi.org/10.1038/s41598-026-39472-w), is useful as a design reference for combining soil measurements, crop context, weather, and explanations. Its described crop and fertilizer models require measured NPK and pH data plus domain validation. Those models are not trained or reproduced here; soil type alone is not enough to make crop or fertilizer recommendations safely.
 
+The dashboard includes a safety-first pesticide and fertilizer advisor prototype. It accepts crop, issue, growth stage, farm area, season, location, treatment preference, budget, and current-product inputs. It ranks only exact crop/issue matches from `crop_protection_catalog.csv` when the entry has a verified PPQS label URL, an official PPQS or ICAR evidence URL, an evidence date, a cost, and a validated effectiveness score. The repository contains the catalog schema but no product entries or trained effectiveness model, so the hosted app currently shows no product recommendation. It does not diagnose symptoms or generate pesticide doses. Do not add catalog entries without an agronomy review and current label verification.
+
 This local account flow is for a classroom/demo MVP. Before hosting the app publicly, replace it with a reviewed authentication service and configure production secrets and access controls.
 
 ## Run locally
@@ -38,4 +40,4 @@ CSV columns: `State`, `District`, `Market`, `Commodity`, `Arrival_Date`, and `Mo
 1. Collect multiple dates for the same crop and market; record the source and download date.
 2. Validate duplicates, missing values, date ranges, price units, and market/crop name consistency.
 3. Add a simple baseline forecast and compare it with a time-aware holdout split before selecting a model.
-4. Add recommendation features only after assembling verified product labels and crop/pest restrictions. Keep label and safety checks rule-based and get agronomy review; machine learning should not invent pesticide use or dosage advice.
+4. Populate `crop_protection_catalog.csv` only after assembling current official product labels, crop/target restrictions, validated effectiveness evidence, and cost data. Keep label and safety checks rule-based and get agronomy review; machine learning should not invent pesticide use or dosage advice.

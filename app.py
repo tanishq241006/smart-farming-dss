@@ -9,8 +9,9 @@ import os
 import secrets
 import sqlite3
 from datetime import datetime, timedelta
+from html import escape as html_escape
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlparse
 from urllib.request import Request, urlopen
 
 import pandas as pd
@@ -21,6 +22,7 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parent
 DEFAULT_DATA = ROOT / "CROP DATA.csv"
 PRIOR_DAY_DATA = ROOT / "CROP DATA 2026-10-14.csv"
+PROTECTION_CATALOG = ROOT / "crop_protection_catalog.csv"
 USER_DB = ROOT / "app_users.sqlite3"
 PASSWORD_ROUNDS = 310_000
 
@@ -152,6 +154,69 @@ HINDI = {
     "Arrival date": "आवक की तारीख",
     "Good to see you, {user}": "वापसी पर स्वागत है, {user}",
     "Market prices vary; verify current prices with the selected mandi.": "मंडी भाव बदलते रहते हैं; चुनी हुई मंडी से वर्तमान भाव की पुष्टि करें।",
+    "Dashboard view": "डैशबोर्ड दृश्य",
+    "Market dashboard": "मंडी डैशबोर्ड",
+    "Pesticide & fertilizer advisor": "कीटनाशक और उर्वरक सलाह",
+    "Pesticide and fertilizer advisor": "कीटनाशक और उर्वरक सलाह",
+    "Plan a safer crop-protection choice": "फसल सुरक्षा का सुरक्षित विकल्प चुनें",
+    "This advisor checks crop and problem matches against a reviewed catalog before ranking options by effectiveness and cost.": "यह सलाहकार विकल्पों को प्रभाव और लागत के आधार पर क्रम देने से पहले जाँची गई सूची में फसल और समस्या का मिलान करता है।",
+    "Crop": "फसल",
+    "Product type": "उत्पाद का प्रकार",
+    "Pesticide": "कीटनाशक",
+    "Fertilizer": "उर्वरक",
+    "Observed pest, disease, or nutrient issue": "दिखाई दिया कीट, रोग या पोषक समस्या",
+    "Enter the issue as it appears in the verified catalog.": "समस्या को जाँची गई सूची में दिए नाम के अनुसार लिखें।",
+    "Growth stage": "विकास अवस्था",
+    "Farm area (acres)": "खेत का क्षेत्रफल (एकड़)",
+    "Treatment preference": "उपचार की पसंद",
+    "Current product in use": "अभी उपयोग हो रहा उत्पाद",
+    "Season": "मौसम",
+    "Soil type": "मिट्टी का प्रकार",
+    "Kharif": "खरीफ",
+    "Rabi": "रबी",
+    "Zaid": "ज़ैद",
+    "Other season": "अन्य मौसम",
+    "Seedling": "अंकुर अवस्था",
+    "Vegetative": "विकास अवस्था",
+    "Flowering": "फूल आने की अवस्था",
+    "Fruiting": "फल बनने की अवस्था",
+    "Any verified option": "कोई भी जाँचा हुआ विकल्प",
+    "Organic or biological": "जैविक या जैविक-नियंत्रण",
+    "Chemical": "रासायनिक",
+    "Maximum cost per acre (₹)": "अधिकतम लागत प्रति एकड़ (₹)",
+    "Current treatment cost per acre (₹, optional)": "मौजूदा उपचार की लागत प्रति एकड़ (₹, वैकल्पिक)",
+    "Find verified options": "जाँचे हुए विकल्प खोजें",
+    "No expert-reviewed product catalog is configured, so the app will not suggest a pesticide or fertilizer yet.": "विशेषज्ञ द्वारा जाँची गई उत्पाद सूची उपलब्ध नहीं है, इसलिए ऐप अभी कीटनाशक या उर्वरक का सुझाव नहीं देगा।",
+    "The effectiveness model and verified catalog are not configured yet. No product ranking or effectiveness prediction is being claimed.": "प्रभावशीलता मॉडल और जाँची हुई सूची अभी उपलब्ध नहीं हैं। उत्पाद क्रम या प्रभावशीलता का कोई अनुमान दावा नहीं किया जा रहा है।",
+    "The catalog template is included with the project. Product label matching and source checks run before any ranking.": "प्रोजेक्ट में सूची का नमूना दिया गया है। क्रम देने से पहले उत्पाद के लेबल और स्रोत की जाँच होती है।",
+    "Verified catalog options": "जाँची हुई सूची के विकल्प",
+    "No catalog option matches this crop, issue, preference, and budget. No recommendation was generated.": "इस फसल, समस्या, पसंद और बजट से मेल खाता कोई विकल्प नहीं है। कोई सुझाव नहीं बनाया गया।",
+    "Best value": "सबसे उपयुक्त मूल्य",
+    "Expected effectiveness": "अपेक्षित प्रभावशीलता",
+    "Estimated cost per acre": "अनुमानित लागत प्रति एकड़",
+    "Estimated total cost": "अनुमानित कुल लागत",
+    "Compared with current treatment": "मौजूदा उपचार से तुलना",
+    "Evidence source": "साक्ष्य स्रोत",
+    "Label source": "लेबल स्रोत",
+    "Catalog source date": "सूची की स्रोत तारीख",
+    "Source date": "स्रोत की तारीख",
+    "Catalog status": "सूची की स्थिति",
+    "No verified catalog loaded": "कोई जाँची हुई सूची लोड नहीं है",
+    "Verified products loaded: {count}": "जाँचे हुए उत्पाद लोड हुए: {count}",
+    "This tool does not diagnose the problem or generate pesticide doses. Use only the current registered label for the selected crop and target. If symptoms are uncertain, consult a local KVK or agricultural expert before treatment.": "यह टूल समस्या का निदान नहीं करता और कीटनाशक की मात्रा नहीं बताता। चुनी गई फसल और लक्ष्य के लिए केवल वर्तमान पंजीकृत लेबल का पालन करें। लक्षण स्पष्ट न हों तो उपचार से पहले स्थानीय कृषि विज्ञान केंद्र या कृषि विशेषज्ञ से सलाह लें।",
+    "Open CIB&RC registration information": "CIB&RC पंजीकरण जानकारी खोलें",
+    "Open ICAR crop-protection guidance": "ICAR फसल-सुरक्षा मार्गदर्शन खोलें",
+    "A verified product catalog is not available in this deployment.": "इस तैनाती में जाँची हुई उत्पाद सूची उपलब्ध नहीं है।",
+    "Review the crop, target, label status, and evidence source before comparing eligible options.": "योग्य विकल्पों की तुलना से पहले फसल, लक्ष्य, लेबल स्थिति और साक्ष्य स्रोत जाँचें।",
+    "Market price trend": "मंडी भाव का रुझान",
+    "Average reported modal price in ₹/quintal for the selected markets. This shows historical observations, not a forecast.": "चुनी हुई मंडियों का औसत रिपोर्ट किया गया भाव ₹/क्विंटल में। यह पुराने भाव दिखाता है, पूर्वानुमान नहीं।",
+    "Historical chart appears when multiple reporting dates are available.": "कई रिपोर्ट तारीख़ें उपलब्ध होने पर ऐतिहासिक चार्ट दिखेगा।",
+    "Each bar shows the reported price guide for a selected mandi. Hover or tap a bar to read its value.": "हर पट्टी चुनी हुई मंडी का रिपोर्ट किया गया भाव दिखाती है। भाव देखने के लिए पट्टी पर टैप करें।",
+    "Mandi": "मंडी",
+    "Price guide (₹ per quintal)": "भाव संकेत (₹ प्रति क्विंटल)",
+    "Horizontal bar chart comparing reported mandi price guides for the selected crop.": "चुनी हुई फसल की रिपोर्ट की गई मंडी भाव तुलना का क्षैतिज चार्ट।",
+    "Average modal price (₹/quintal)": "औसत मॉडल भाव (₹/क्विंटल)",
+    "Line chart showing average reported mandi prices across the selected dates.": "चुनी हुई तारीख़ों के औसत रिपोर्ट किए गए मंडी भाव का रेखा चार्ट।",
     "Rainfed": "वर्षा आधारित", "Some irrigation": "कुछ सिंचाई", "Reliable irrigation": "नियमित सिंचाई",
     "Not sure": "पता नहीं", "Sandy": "रेतीली", "Loamy": "दोमट", "Clay": "चिकनी मिट्टी",
     "Black": "काली मिट्टी", "Alluvial": "जलोढ़ मिट्टी", "Red": "लाल मिट्टी", "Other": "अन्य",
@@ -199,6 +264,100 @@ def display_columns(frame: pd.DataFrame) -> pd.DataFrame:
         "Variety": "किस्म", "Grade": "ग्रेड", "Market records": "मंडी रिकॉर्ड",
     }
     return frame.rename(columns=hindi_columns)
+
+
+def market_price_bars(frame: pd.DataFrame, price_field: str, dark_mode: bool) -> str:
+    """Build a compact, labelled SVG chart that remains readable on small screens."""
+    rows = frame.head(25).copy()
+    rows[price_field] = pd.to_numeric(rows[price_field], errors="coerce")
+    rows = rows.dropna(subset=[price_field])
+    maximum = max(float(rows[price_field].max()) if not rows.empty else 1.0, 1.0)
+    row_height, chart_width, left, bar_width = 42, 1000, 285, 625
+    height = max(120, 56 + len(rows) * row_height)
+    background = "#18231d" if dark_mode else "#ffffff"
+    text_color = "#e8f2eb" if dark_mode else "#263b31"
+    grid_color = "#405247" if dark_mode else "#e2e9e3"
+    track_color = "#2b3b30" if dark_mode else "#edf2ee"
+    bars = []
+    for index, (_, row) in enumerate(rows.iterrows()):
+        y = 30 + index * row_height
+        market = str(row.get("Market", ""))
+        district = str(row.get("District", ""))
+        state = str(row.get("State", ""))
+        full_label = html_escape(f"{market}, {district}, {state}")
+        display_market = html_escape(market if len(market) <= 30 else market[:27] + "…")
+        value = max(0.0, float(row[price_field]))
+        width = bar_width * value / maximum
+        price_label = html_escape(f"₹{value:,.0f}")
+        bars.append(
+            f'<g><title>{full_label}: {price_label} per quintal</title>'
+            f'<text x="12" y="{y + 17}" fill="{text_color}" font-size="15">{display_market}</text>'
+            f'<rect x="{left}" y="{y}" width="{bar_width}" height="24" rx="7" fill="{track_color}"/>'
+            f'<rect x="{left}" y="{y}" width="{width:.1f}" height="24" rx="7" fill="#40916c"/>'
+            f'<text x="{left + bar_width + 14}" y="{y + 18}" fill="{text_color}" font-size="15" font-weight="600">{price_label}</text></g>'
+        )
+    grid = "".join(
+        f'<line x1="{left + bar_width * fraction}" y1="20" x2="{left + bar_width * fraction}" y2="{height - 12}" stroke="{grid_color}" stroke-width="1"/>'
+        for fraction in (0.25, 0.5, 0.75, 1.0)
+    )
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {chart_width} {height}" '
+        f'role="img" aria-label="{html_escape(tr("Horizontal bar chart comparing reported mandi price guides for the selected crop."))}" '
+        f'style="display:block;width:100%;height:auto;background:{background};border-radius:12px">'
+        f'<g font-family="Arial, sans-serif">{grid}{"".join(bars)}</g></svg>'
+    )
+
+
+def historical_price_line(history: pd.DataFrame, dark_mode: bool) -> str:
+    """Build an accessible SVG line chart for historical reported prices."""
+    points = history.sort_values("Arrival_Date").dropna(subset=["Arrival_Date", "Modal Price"])
+    values = [float(value) for value in points["Modal Price"]]
+    dates = [pd.Timestamp(value) for value in points["Arrival_Date"]]
+    width, height = 1000, 390
+    left, right, top, bottom = 95, 36, 26, 66
+    plot_width, plot_height = width - left - right, height - top - bottom
+    low, high = min(values), max(values)
+    if high == low:
+        low, high = max(0, low - 100), high + 100
+    else:
+        padding = (high - low) * 0.15
+        low, high = max(0, low - padding), high + padding
+    dark = bool(dark_mode)
+    background = "#18231d" if dark else "#ffffff"
+    text_color = "#e8f2eb" if dark else "#263b31"
+    grid_color = "#405247" if dark else "#e2e9e3"
+    x_values = [left + plot_width * index / max(1, len(values) - 1) for index in range(len(values))]
+    y_values = [top + plot_height * (high - value) / (high - low) for value in values]
+    path = " ".join(("M" if index == 0 else "L") + f"{x:.1f},{y:.1f}" for index, (x, y) in enumerate(zip(x_values, y_values)))
+    grid_lines = []
+    for index in range(5):
+        fraction = index / 4
+        y = top + plot_height * fraction
+        label_value = high - (high - low) * fraction
+        grid_lines.append(
+            f'<line x1="{left}" y1="{y:.1f}" x2="{width - right}" y2="{y:.1f}" stroke="{grid_color}"/>'
+            f'<text x="{left - 12}" y="{y + 5:.1f}" text-anchor="end" fill="{text_color}" font-size="14">₹{label_value:,.0f}</text>'
+        )
+    dots = []
+    labels = []
+    for x, y, date, value in zip(x_values, y_values, dates, values):
+        date_label = date.strftime("%d %b %Y")
+        price_label = f"₹{value:,.0f}"
+        dots.append(
+            f'<g><title>{html_escape(date_label)}: {html_escape(price_label)} per quintal</title>'
+            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="7" fill="#245c43" stroke="{background}" stroke-width="3"/></g>'
+        )
+        labels.append(
+            f'<text x="{x:.1f}" y="{height - 28}" text-anchor="middle" fill="{text_color}" font-size="14">{html_escape(date.strftime("%d %b"))}</text>'
+        )
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
+        f'role="img" aria-label="{html_escape(tr("Line chart showing average reported mandi prices across the selected dates."))}" '
+        f'style="display:block;width:100%;height:auto;background:{background};border-radius:12px">'
+        f'<g font-family="Arial, sans-serif">{"".join(grid_lines)}'
+        f'<path d="{path}" fill="none" stroke="#245c43" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
+        f'{"".join(dots)}{"".join(labels)}</g></svg>'
+    )
 
 
 def get_database_url() -> str | None:
@@ -856,6 +1015,215 @@ def render_login_page() -> None:
             )
 
 
+PROTECTION_CATALOG_COLUMNS = {
+    "product_name", "product_type", "crop", "target_issue", "active_ingredient",
+    "label_verified", "effectiveness_score", "cost_per_acre", "organic",
+    "label_url", "evidence_source", "evidence_url", "source_date",
+    "growth_stage", "season", "district", "soil_type",
+}
+
+
+def is_official_source_url(value: str, allowed_domains: tuple[str, ...]) -> bool:
+    """Accept HTTPS source links from the named Indian government domains only."""
+    parsed = urlparse(str(value).strip())
+    host = (parsed.hostname or "").lower()
+    return parsed.scheme == "https" and any(host == domain or host.endswith(f".{domain}") for domain in allowed_domains)
+
+
+def load_protection_catalog() -> tuple[pd.DataFrame, str | None]:
+    """Read only catalog rows with official label links and validated scores."""
+    if not PROTECTION_CATALOG.exists():
+        return pd.DataFrame(columns=sorted(PROTECTION_CATALOG_COLUMNS)), None
+    try:
+        catalog = pd.read_csv(PROTECTION_CATALOG, dtype=str).fillna("")
+    except (OSError, pd.errors.ParserError, UnicodeDecodeError):
+        return pd.DataFrame(columns=sorted(PROTECTION_CATALOG_COLUMNS)), tr("A verified product catalog is not available in this deployment.")
+    if not PROTECTION_CATALOG_COLUMNS.issubset(catalog.columns):
+        return pd.DataFrame(columns=sorted(PROTECTION_CATALOG_COLUMNS)), tr("A verified product catalog is not available in this deployment.")
+
+    truthy = {"1", "true", "yes", "approved", "verified"}
+    catalog["label_verified"] = catalog["label_verified"].str.strip().str.casefold().isin(truthy)
+    catalog["organic"] = catalog["organic"].str.strip().str.casefold().isin(truthy)
+    catalog["effectiveness_score"] = pd.to_numeric(catalog["effectiveness_score"], errors="coerce")
+    catalog["cost_per_acre"] = pd.to_numeric(catalog["cost_per_acre"], errors="coerce")
+    label_ok = catalog["label_url"].map(lambda url: is_official_source_url(url, ("ppqs.gov.in",)))
+    evidence_ok = catalog["evidence_url"].map(
+        lambda url: is_official_source_url(url, ("ppqs.gov.in", "icar.gov.in"))
+    )
+    required_text = (
+        "product_name", "product_type", "crop", "target_issue", "active_ingredient",
+        "evidence_source", "source_date",
+    )
+    text_complete = catalog[list(required_text)].apply(
+        lambda column: column.astype(str).str.strip().ne("")
+    ).all(axis=1)
+    catalog = catalog[
+        catalog["label_verified"] & label_ok & evidence_ok
+        & catalog["effectiveness_score"].between(0, 100)
+        & catalog["cost_per_acre"].ge(0)
+        & text_complete
+    ].copy()
+    return catalog, None
+
+
+def rank_protection_options(
+    catalog: pd.DataFrame,
+    crop: str,
+    target_issue: str,
+    product_type: str,
+    preference: str,
+    max_cost_per_acre: float,
+    growth_stage: str,
+    season: str,
+    district: str,
+    soil_type: str,
+) -> pd.DataFrame:
+    """Filter exact crop/issue label matches, then rank validated catalog scores and cost."""
+    if catalog.empty or not target_issue.strip():
+        return catalog.iloc[0:0].copy()
+    crop_match = catalog["crop"].str.strip().str.casefold().eq(crop.strip().casefold())
+    issue_match = catalog["target_issue"].str.strip().str.casefold().eq(target_issue.strip().casefold())
+    type_match = catalog["product_type"].str.strip().str.casefold().eq(product_type.casefold())
+    eligible = catalog[crop_match & issue_match & type_match].copy()
+    for field, value in (("growth_stage", growth_stage), ("season", season), ("district", district), ("soil_type", soil_type)):
+        if value and field in eligible.columns:
+            field_values = eligible[field].str.strip().str.casefold()
+            context_match = field_values.eq("") | field_values.eq(value.strip().casefold())
+            eligible = eligible[context_match]
+    if preference == tr("Organic or biological"):
+        eligible = eligible[eligible["organic"]]
+    elif preference == tr("Chemical"):
+        eligible = eligible[~eligible["organic"]]
+    if max_cost_per_acre > 0:
+        eligible = eligible[eligible["cost_per_acre"] <= max_cost_per_acre]
+    if eligible.empty:
+        return eligible
+
+    max_cost = max(float(eligible["cost_per_acre"].max()), 1.0)
+    eligible["cost_score"] = 100 * (1 - eligible["cost_per_acre"] / max_cost)
+    eligible["value_score"] = 0.7 * eligible["effectiveness_score"] + 0.3 * eligible["cost_score"]
+    return eligible.sort_values(["value_score", "effectiveness_score", "cost_per_acre"], ascending=[False, False, True]).head(3)
+
+
+def render_protection_advisor(crops: list[str], default_crop: str, profile: dict) -> None:
+    """Show a safety-first, catalog-based protection recommender."""
+    st.header(tr("Plan a safer crop-protection choice"))
+    st.caption(tr("This advisor checks crop and problem matches against a reviewed catalog before ranking options by effectiveness and cost."))
+    catalog, catalog_error = load_protection_catalog()
+    if catalog_error:
+        st.error(catalog_error)
+    elif catalog.empty:
+        st.info(tr("No expert-reviewed product catalog is configured, so the app will not suggest a pesticide or fertilizer yet."))
+        st.caption(tr("The effectiveness model and verified catalog are not configured yet. No product ranking or effectiveness prediction is being claimed."))
+        st.caption(tr("The catalog template is included with the project. Product label matching and source checks run before any ranking."))
+    else:
+        st.success(tr("Verified products loaded: {count}").format(count=len(catalog)))
+
+    default_index = crops.index(default_crop) if default_crop in crops else 0
+    with st.form("crop_protection_advisor_form", border=True):
+        crop_col, type_col = st.columns(2)
+        with crop_col:
+            crop = st.selectbox(tr("Crop"), crops, index=default_index, key="advisor_crop")
+        with type_col:
+            selected_type = st.selectbox(tr("Product type"), [tr("Pesticide"), tr("Fertilizer")], key="advisor_type")
+        issue_col, stage_col = st.columns(2)
+        with issue_col:
+            target_issue = st.text_input(
+                tr("Observed pest, disease, or nutrient issue"),
+                help=tr("Enter the issue as it appears in the verified catalog."),
+                key="advisor_issue",
+            )
+        stage_options = ["Seedling", "Vegetative", "Flowering", "Fruiting", "Not sure"]
+        stage_labels = {option: tr(option) for option in stage_options}
+        with stage_col:
+            growth_stage_label = st.selectbox(
+                tr("Growth stage"), list(stage_labels.values()), key="advisor_growth_stage",
+            )
+        area_col, season_col = st.columns(2)
+        with area_col:
+            farm_area = st.number_input(
+                tr("Farm area (acres)"), min_value=0.1,
+                value=max(0.1, float(profile.get("farm_size_acres", 1.0))),
+                step=0.1, key="advisor_area",
+            )
+        season_options = ["Kharif", "Rabi", "Zaid", "Other season", "Not sure"]
+        season_labels = {option: tr(option) for option in season_options}
+        with season_col:
+            season_label = st.selectbox(tr("Season"), list(season_labels.values()), key="advisor_season")
+        st.caption(f"{tr('District')}: {profile.get('district', '')}, {profile.get('state', '')} · {tr('Soil type')}: {tr(profile.get('soil_type', 'Not sure'))}")
+        product_col, current_cost_col = st.columns(2)
+        with product_col:
+            current_product = st.text_input(tr("Current product in use"), key="advisor_current_product")
+        with current_cost_col:
+            current_cost = st.number_input(
+                tr("Current treatment cost per acre (₹, optional)"),
+                min_value=0.0, value=0.0, step=100.0, key="advisor_current_cost",
+            )
+        preference_col, budget_col = st.columns(2)
+        with preference_col:
+            preference = st.selectbox(
+                tr("Treatment preference"),
+                [tr("Any verified option"), tr("Organic or biological"), tr("Chemical")],
+                key="advisor_preference",
+            )
+        with budget_col:
+            max_cost = st.number_input(tr("Maximum cost per acre (₹)"), min_value=0.0, value=0.0, step=100.0, key="advisor_budget")
+        submitted = st.form_submit_button(tr("Find verified options"), type="primary", use_container_width=True)
+
+    if submitted:
+        if not target_issue.strip():
+            st.warning(tr("Review the crop, target, label status, and evidence source before comparing eligible options."))
+        elif catalog_error:
+            st.warning(tr("A verified product catalog is not available in this deployment."))
+        elif catalog.empty:
+            st.info(tr("No expert-reviewed product catalog is configured, so the app will not suggest a pesticide or fertilizer yet."))
+        else:
+            product_type = "Pesticide" if selected_type == tr("Pesticide") else "Fertilizer"
+            growth_stage = next((key for key, label in stage_labels.items() if label == growth_stage_label), "Not sure")
+            season = next((key for key, label in season_labels.items() if label == season_label), "Not sure")
+            results = rank_protection_options(
+                catalog, crop, target_issue, product_type, preference, max_cost,
+                growth_stage, season, str(profile.get("district", "")), str(profile.get("soil_type", "")),
+            )
+            if results.empty:
+                st.info(tr("No catalog option matches this crop, issue, preference, and budget. No recommendation was generated."))
+            else:
+                st.subheader(tr("Verified catalog options"))
+                cards = st.columns(len(results))
+                for rank, (col, (_, item)) in enumerate(zip(cards, results.iterrows()), start=1):
+                    with col:
+                        if rank == 1:
+                            st.markdown(f"⭐ **{tr('Best value')}**")
+                        st.markdown(f"**{item['product_name']}**")
+                        if current_product.strip():
+                            st.caption(f"{tr('Compared with current treatment')}: {current_product}")
+                        st.metric(tr("Expected effectiveness"), f"{item['effectiveness_score']:.0f}%")
+                        st.metric(tr("Estimated cost per acre"), f"₹{item['cost_per_acre']:,.0f}")
+                        st.caption(f"{item['active_ingredient']} · {item['product_type']}")
+                        st.caption(f"{tr('Source date')}: {item['source_date']}")
+                        st.link_button(tr("Label source"), item["label_url"], use_container_width=True)
+                        st.link_button(tr("Evidence source"), item["evidence_url"], use_container_width=True)
+                        if current_cost > 0:
+                            saving = current_cost - float(item["cost_per_acre"])
+                            st.caption(f"{tr('Compared with current treatment')}: ₹{saving:,.0f}/acre")
+                        st.caption(f"{tr('Estimated total cost')}: ₹{float(item['cost_per_acre']) * farm_area:,.0f} for {farm_area:g} acres")
+
+    st.caption(tr("This tool does not diagnose the problem or generate pesticide doses. Use only the current registered label for the selected crop and target. If symptoms are uncertain, consult a local KVK or agricultural expert before treatment."))
+    source_col1, source_col2 = st.columns(2)
+    with source_col1:
+        st.link_button(
+            tr("Open CIB&RC registration information"),
+            "https://ppqs.gov.in/registration-committee",
+            use_container_width=True,
+        )
+    with source_col2:
+        st.link_button(
+            tr("Open ICAR crop-protection guidance"),
+            "https://icar.gov.in/en/establishment-ict-enabled-ipm-model-village-empowering-scheduled-caste-farmers-through-digital",
+            use_container_width=True,
+        )
+
+
 def render_dashboard() -> None:
     user = st.session_state["authenticated_user"]
     st.markdown('<div class="agrisense-header-brand">🌾 AgriSense</div>', unsafe_allow_html=True)
@@ -927,6 +1295,17 @@ def render_dashboard() -> None:
         selected_varieties = st.sidebar.multiselect(tr("Variety"), varieties, default=varieties)
         filtered = filtered[filtered["Variety"].isin(selected_varieties)]
 
+    selected_view = st.radio(
+        tr("Dashboard view"),
+        [tr("Market dashboard"), tr("Pesticide & fertilizer advisor")],
+        horizontal=True,
+        label_visibility="collapsed",
+        key="main_dashboard_view",
+    )
+    if selected_view == tr("Pesticide & fertilizer advisor"):
+        render_protection_advisor(commodity_options, selected_commodity, profile)
+        return
+
     latest_date = df["Arrival_Date"].max()
     snapshot = filtered[filtered["Arrival_Date"] == latest_date]
     market_count = snapshot["Market"].nunique()
@@ -971,22 +1350,9 @@ def render_dashboard() -> None:
             if low["Market"] != high["Market"]:
                 caption = tr("Price range in selected markets: ₹{low:,.0f}–₹{high:,.0f}/quintal.")
                 st.caption(caption.format(low=low["Modal Price"], high=high["Modal Price"]))
-        fig = px.bar(
-            compare.head(25).sort_values(rank_price),
-            x=rank_price,
-            y="Market",
-            color="State",
-            color_discrete_sequence=["#1B4332", "#40916C", "#74A892", "#A8CDB4", "#E9C46A"],
-            title=tr("Highest mandi prices · ₹ per quintal"),
-            text=rank_price,
-            hover_data=["Reported price (₹/quintal)", "District", "State"],
-        )
-        fig.update_layout(xaxis_title=tr("Price guide (₹ per quintal)"), yaxis_title="", showlegend=False,
-                          template="plotly_dark" if dark_mode else "plotly_white", margin=dict(l=10, r=20, t=55, b=20))
-        fig.update_traces(orientation="h", texttemplate="₹%{x:,.0f}", textposition="outside",
-                          marker_line_width=0, cliponaxis=False)
-        fig.update_yaxes(automargin=True, categoryorder="total ascending")
-        st.plotly_chart(fig, use_container_width=True)
+        st.caption(tr("Each bar shows the reported price guide for a selected mandi. Hover or tap a bar to read its value."))
+        chart_data = compare.head(25).sort_values(rank_price)
+        st.markdown(market_price_bars(chart_data, rank_price, dark_mode), unsafe_allow_html=True)
         caption = tr("Weather guide applies only to your home district. Rule of thumb: +1.5% for 5–19 mm forecast rain, +3% for 20+ mm, and +1% for forecast highs of 38°C or more. Signal: {reason}. Other districts show reported prices unchanged.")
         st.caption(caption.format(reason=weather_reason))
         st.dataframe(display_columns(compare), use_container_width=True, hide_index=True, height=420)
@@ -1031,26 +1397,26 @@ def render_dashboard() -> None:
     with st.expander(tr("Latest published mandi prices"), expanded=True):
         render_live_price_feed(selected_commodity, commodity_options, profile, weather_factor)
 
-    st.subheader(tr("Price history"))
-    date_count = df["Arrival_Date"].nunique()
+    history_data = df
+    if df["Arrival_Date"].nunique() < 2 and PRIOR_DAY_DATA.exists():
+        try:
+            prior_day = load_data(None, str(PRIOR_DAY_DATA))
+            history_data = pd.concat([prior_day, df], ignore_index=True)
+        except (OSError, pd.errors.ParserError, ValueError):
+            history_data = df
+    st.subheader(tr("Market price trend"))
+    st.caption(tr("Average reported modal price in ₹/quintal for the selected markets. This shows historical observations, not a forecast."))
+    history_filtered = history_data[history_data["Commodity"] == selected_commodity]
+    history_filtered = history_filtered[history_filtered["State"].isin(selected_states)]
+    history_filtered = history_filtered[history_filtered["District"].isin(selected_districts)]
+    if selected_varieties is not None and "Variety" in history_filtered:
+        history_filtered = history_filtered[history_filtered["Variety"].isin(selected_varieties)]
+    date_count = history_filtered["Arrival_Date"].nunique()
     if date_count < 2:
         st.info(tr("Historical chart appears when multiple reporting dates are available."))
     else:
-        history = filtered.groupby("Arrival_Date", as_index=False)["Modal Price"].mean()
-        history_fig = px.line(
-            history,
-            x="Arrival_Date",
-            y="Modal Price",
-            markers=True,
-            color_discrete_sequence=["#245C43"],
-        )
-        history_fig.update_traces(line={"width": 3}, marker={"size": 8})
-        history_fig.update_layout(xaxis_title=tr("Arrival date"), yaxis_title=tr("Average modal price (₹/quintal)"))
-        history_fig.update_layout(template="plotly_dark" if dark_mode else "plotly_white",
-                                  hovermode="x unified", margin=dict(l=10, r=20, t=25, b=20))
-        history_fig.update_traces(line={"width": 3}, marker={"size": 8},
-                                  hovertemplate="%{x|%d %b %Y}<br>₹%{y:,.0f}/quintal<extra></extra>")
-        st.plotly_chart(history_fig, use_container_width=True)
+        history = history_filtered.groupby("Arrival_Date", as_index=False)["Modal Price"].mean()
+        st.markdown(historical_price_line(history, dark_mode), unsafe_allow_html=True)
 
     st.caption(tr("Decision support only. Market prices vary; verify current prices with the selected mandi."))
 
