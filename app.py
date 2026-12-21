@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parent
 DEFAULT_DATA = ROOT / "CROP DATA.csv"
 PRIOR_DAY_DATA = ROOT / "CROP DATA 2026-10-14.csv"
 PROTECTION_CATALOG = ROOT / "crop_protection_catalog.csv"
+ADVISORY_GUIDANCE = ROOT / "crop_advisory_guidance.csv"
 USER_DB = ROOT / "app_users.sqlite3"
 PASSWORD_ROUNDS = 310_000
 
@@ -159,13 +160,13 @@ HINDI = {
     "Pesticide & fertilizer advisor": "कीटनाशक और उर्वरक सलाह",
     "Pesticide and fertilizer advisor": "कीटनाशक और उर्वरक सलाह",
     "Plan a safer crop-protection choice": "फसल सुरक्षा का सुरक्षित विकल्प चुनें",
-    "This advisor checks crop and problem matches against a reviewed catalog before ranking options by effectiveness and cost.": "यह सलाहकार विकल्पों को प्रभाव और लागत के आधार पर क्रम देने से पहले जाँची गई सूची में फसल और समस्या का मिलान करता है।",
+    "Get practical, source-linked crop guidance. Product and dose suggestions are shown only when current official evidence is available.": "स्रोत से जुड़ी उपयोगी फसल सलाह पाएँ। उत्पाद और मात्रा के सुझाव तभी दिखते हैं जब वर्तमान आधिकारिक साक्ष्य उपलब्ध हो।",
     "Crop": "फसल",
     "Product type": "उत्पाद का प्रकार",
     "Pesticide": "कीटनाशक",
     "Fertilizer": "उर्वरक",
     "Observed pest, disease, or nutrient issue": "दिखाई दिया कीट, रोग या पोषक समस्या",
-    "Enter the issue as it appears in the verified catalog.": "समस्या को जाँची गई सूची में दिए नाम के अनुसार लिखें।",
+    "For pest guidance, enter the pest or disease you have observed. For fertilizer guidance, the issue is optional.": "कीट सलाह के लिए दिखाई दिए कीट या रोग का नाम लिखें। उर्वरक सलाह के लिए समस्या लिखना वैकल्पिक है।",
     "Growth stage": "विकास अवस्था",
     "Farm area (acres)": "खेत का क्षेत्रफल (एकड़)",
     "Treatment preference": "उपचार की पसंद",
@@ -185,8 +186,23 @@ HINDI = {
     "Chemical": "रासायनिक",
     "Maximum cost per acre (₹)": "अधिकतम लागत प्रति एकड़ (₹)",
     "Current treatment cost per acre (₹, optional)": "मौजूदा उपचार की लागत प्रति एकड़ (₹, वैकल्पिक)",
-    "Find verified options": "जाँचे हुए विकल्प खोजें",
-    "No expert-reviewed product catalog is configured, so the app will not suggest a pesticide or fertilizer yet.": "विशेषज्ञ द्वारा जाँची गई उत्पाद सूची उपलब्ध नहीं है, इसलिए ऐप अभी कीटनाशक या उर्वरक का सुझाव नहीं देगा।",
+    "Find guidance": "सलाह देखें",
+    "No verified chemical product catalog is configured. Source-linked crop guidance is available below; chemical brands, doses, and effectiveness rankings remain disabled.": "रासायनिक उत्पादों की जाँची हुई सूची उपलब्ध नहीं है। नीचे स्रोत सहित फसल सलाह दी गई है; रासायनिक ब्रांड, मात्रा और प्रभावशीलता क्रम अभी बंद हैं।",
+    "No source-matched guidance was found for this crop and issue. Confirm the problem with your local KVK or agricultural expert before treatment.": "इस फसल और समस्या के लिए स्रोत से मेल खाती सलाह नहीं मिली। उपचार से पहले स्थानीय कृषि विज्ञान केंद्र या कृषि विशेषज्ञ से समस्या की पुष्टि करें।",
+    "No pesticide or fertilizer brand, dose, or rate is recommended by this guide.": "यह मार्गदर्शिका कीटनाशक या उर्वरक का ब्रांड, मात्रा या दर नहीं बताती।",
+    "Source-linked guidance": "स्रोत सहित सलाह",
+    "Suggested field actions": "खेत में करने योग्य काम",
+    "Official guidance": "आधिकारिक मार्गदर्शन",
+    "General fertilizer guidance": "सामान्य उर्वरक सलाह",
+    "Brinjal fruit and shoot borer guidance": "बैंगन के फल एवं तना छेदक की सलाह",
+    "Tomato fruit borer guidance": "टमाटर के फल छेदक की सलाह",
+    "Inspect brinjal plants regularly. Remove and safely destroy infested shoots and fruits, remove dry leaves, and keep the field clean. Maintain pheromone traps according to local KVK guidance. These steps are IPM actions, not a chemical treatment recommendation.": "बैंगन के पौधों की नियमित जाँच करें। प्रभावित टहनियों और फलों को हटाकर सुरक्षित रूप से नष्ट करें, सूखी पत्तियाँ हटाएँ और खेत साफ रखें। स्थानीय कृषि विज्ञान केंद्र की सलाह के अनुसार फेरोमोन ट्रैप का रखरखाव करें। ये समेकित कीट प्रबंधन के कदम हैं, रासायनिक उपचार की सलाह नहीं।",
+    "For tomato fruit borer, use the non-chemical monitoring and biological-control practices described in the linked ICAR guidance, and confirm what is suitable for your location with a KVK. This guide does not specify trap counts or pesticide doses.": "टमाटर के फल छेदक के लिए जुड़े ICAR मार्गदर्शन में बताए गैर-रासायनिक निगरानी और जैविक नियंत्रण के तरीकों का उपयोग करें और स्थानीय कृषि विज्ञान केंद्र से अपने क्षेत्र के लिए उपयुक्तता की पुष्टि करें। यह मार्गदर्शिका ट्रैप की संख्या या कीटनाशक की मात्रा नहीं बताती।",
+    "Use a current Soil Health Card or soil-test report to plan balanced nutrients for the crop and growth stage. Ask your local KVK or State Agricultural University for the applicable recommendation; soil texture alone cannot determine a safe fertilizer product or rate.": "फसल और विकास अवस्था के लिए संतुलित पोषक योजना बनाने हेतु वर्तमान मृदा स्वास्थ्य कार्ड या मिट्टी परीक्षण रिपोर्ट का उपयोग करें। लागू सिफारिश के लिए स्थानीय कृषि विज्ञान केंद्र या राज्य कृषि विश्वविद्यालय से पूछें; केवल मिट्टी की बनावट से सुरक्षित उर्वरक या दर तय नहीं की जा सकती।",
+    "Open the current ICAR source and confirm local suitability before acting.": "कार्रवाई से पहले वर्तमान ICAR स्रोत देखें और स्थानीय उपयुक्तता की पुष्टि करें।",
+    "This is practical guidance, not a diagnosis. If symptoms are uncertain or spreading, consult your local KVK before treatment.": "यह उपयोगी मार्गदर्शन है, निदान नहीं। लक्षण स्पष्ट न हों या फैल रहे हों तो उपचार से पहले स्थानीय कृषि विज्ञान केंद्र से सलाह लें।",
+    "ICAR-IIVR, Selected Agricultural Technologies Compendium": "ICAR-IIVR, चयनित कृषि तकनीक संकलन",
+    "ICAR-KVK North Goa, Soil-test-based balanced nutrient management": "ICAR-कृषि विज्ञान केंद्र उत्तर गोवा, मृदा परीक्षण आधारित संतुलित पोषण प्रबंधन",
     "The effectiveness model and verified catalog are not configured yet. No product ranking or effectiveness prediction is being claimed.": "प्रभावशीलता मॉडल और जाँची हुई सूची अभी उपलब्ध नहीं हैं। उत्पाद क्रम या प्रभावशीलता का कोई अनुमान दावा नहीं किया जा रहा है।",
     "The catalog template is included with the project. Product label matching and source checks run before any ranking.": "प्रोजेक्ट में सूची का नमूना दिया गया है। क्रम देने से पहले उत्पाद के लेबल और स्रोत की जाँच होती है।",
     "Verified catalog options": "जाँची हुई सूची के विकल्प",
@@ -459,7 +475,9 @@ def apply_green_theme(dark: bool = False) -> None:
             border-radius: 11px;
             border-color: #C7D9CC;
             background: @CARD;
+            color: var(--ink) !important;
         }
+        div[data-testid="stTextInput"] input::placeholder { color: var(--muted); opacity: 1; }
         div[data-testid="stTextInput"] input:focus {
             border-color: var(--leaf);
             box-shadow: 0 0 0 2px rgba(64, 145, 108, .16);
@@ -1030,6 +1048,53 @@ def is_official_source_url(value: str, allowed_domains: tuple[str, ...]) -> bool
     return parsed.scheme == "https" and any(host == domain or host.endswith(f".{domain}") for domain in allowed_domains)
 
 
+def load_advisory_guidance() -> pd.DataFrame:
+    """Load concise guidance only when its source is on the official ICAR domain."""
+    columns = ["product_type", "crop", "target_issue", "title", "action", "source_label", "source_url", "source_date"]
+    if not ADVISORY_GUIDANCE.exists():
+        return pd.DataFrame(columns=columns)
+    try:
+        guidance = pd.read_csv(ADVISORY_GUIDANCE, dtype=str).fillna("")
+    except (OSError, pd.errors.ParserError, UnicodeDecodeError):
+        return pd.DataFrame(columns=columns)
+    if not set(columns).issubset(guidance.columns):
+        return pd.DataFrame(columns=columns)
+    valid_source = guidance["source_url"].map(lambda url: is_official_source_url(url, ("icar.gov.in",)))
+    complete = guidance[["product_type", "crop", "title", "action", "source_label", "source_date"]].apply(
+        lambda column: column.astype(str).str.strip().ne("")
+    ).all(axis=1)
+    return guidance[valid_source & complete].copy()
+
+
+def find_advisory_guidance(guidance: pd.DataFrame, product_type: str, crop: str, target_issue: str) -> pd.Series | None:
+    """Return a source-validated exact crop/issue match or the general fertilizer rule."""
+    if guidance.empty:
+        return None
+    normalized_type = product_type.strip().casefold()
+    normalized_crop = crop.strip().casefold()
+    normalized_issue = " ".join(target_issue.strip().casefold().replace("-", " ").split())
+    if normalized_type == "fertilizer":
+        matches = guidance[
+            guidance["product_type"].str.strip().str.casefold().eq("fertilizer")
+            & guidance["crop"].str.strip().str.casefold().eq("all crops")
+        ]
+        return matches.iloc[0] if not matches.empty else None
+
+    aliases = {
+        ("brinjal", "fruit and shoot borer"): {"fruit and shoot borer", "shoot and fruit borer", "brinjal fruit and shoot borer", "brinjal shoot and fruit borer", "leucinodes orbonalis"},
+        ("tomato", "fruit borer"): {"fruit borer", "tomato fruit borer", "helicoverpa armigera"},
+    }
+    for (known_crop, known_issue), issue_names in aliases.items():
+        if normalized_crop == known_crop and normalized_issue in issue_names:
+            matches = guidance[
+                guidance["product_type"].str.strip().str.casefold().eq("pesticide")
+                & guidance["crop"].str.strip().str.casefold().eq(known_crop)
+                & guidance["target_issue"].str.strip().str.casefold().eq(known_issue)
+            ]
+            return matches.iloc[0] if not matches.empty else None
+    return None
+
+
 def load_protection_catalog() -> tuple[pd.DataFrame, str | None]:
     """Read only catalog rows with official label links and validated scores."""
     if not PROTECTION_CATALOG.exists():
@@ -1106,16 +1171,14 @@ def rank_protection_options(
 
 
 def render_protection_advisor(crops: list[str], default_crop: str, profile: dict) -> None:
-    """Show a safety-first, catalog-based protection recommender."""
+    """Show source-backed crop guidance and only rank verified products when available."""
     st.header(tr("Plan a safer crop-protection choice"))
-    st.caption(tr("This advisor checks crop and problem matches against a reviewed catalog before ranking options by effectiveness and cost."))
+    st.caption(tr("Get practical, source-linked crop guidance. Product and dose suggestions are shown only when current official evidence is available."))
     catalog, catalog_error = load_protection_catalog()
     if catalog_error:
         st.error(catalog_error)
     elif catalog.empty:
-        st.info(tr("No expert-reviewed product catalog is configured, so the app will not suggest a pesticide or fertilizer yet."))
-        st.caption(tr("The effectiveness model and verified catalog are not configured yet. No product ranking or effectiveness prediction is being claimed."))
-        st.caption(tr("The catalog template is included with the project. Product label matching and source checks run before any ranking."))
+        st.info(tr("No verified chemical product catalog is configured. Source-linked crop guidance is available below; chemical brands, doses, and effectiveness rankings remain disabled."))
     else:
         st.success(tr("Verified products loaded: {count}").format(count=len(catalog)))
 
@@ -1130,7 +1193,7 @@ def render_protection_advisor(crops: list[str], default_crop: str, profile: dict
         with issue_col:
             target_issue = st.text_input(
                 tr("Observed pest, disease, or nutrient issue"),
-                help=tr("Enter the issue as it appears in the verified catalog."),
+                help=tr("For pest guidance, enter the pest or disease you have observed. For fertilizer guidance, the issue is optional."),
                 key="advisor_issue",
             )
         stage_options = ["Seedling", "Vegetative", "Flowering", "Fruiting", "Not sure"]
@@ -1139,76 +1202,58 @@ def render_protection_advisor(crops: list[str], default_crop: str, profile: dict
             growth_stage_label = st.selectbox(
                 tr("Growth stage"), list(stage_labels.values()), key="advisor_growth_stage",
             )
-        area_col, season_col = st.columns(2)
-        with area_col:
-            farm_area = st.number_input(
-                tr("Farm area (acres)"), min_value=0.1,
-                value=max(0.1, float(profile.get("farm_size_acres", 1.0))),
-                step=0.1, key="advisor_area",
-            )
+        season_col, _ = st.columns(2)
         season_options = ["Kharif", "Rabi", "Zaid", "Other season", "Not sure"]
         season_labels = {option: tr(option) for option in season_options}
         with season_col:
             season_label = st.selectbox(tr("Season"), list(season_labels.values()), key="advisor_season")
         st.caption(f"{tr('District')}: {profile.get('district', '')}, {profile.get('state', '')} · {tr('Soil type')}: {tr(profile.get('soil_type', 'Not sure'))}")
-        product_col, current_cost_col = st.columns(2)
-        with product_col:
-            current_product = st.text_input(tr("Current product in use"), key="advisor_current_product")
-        with current_cost_col:
-            current_cost = st.number_input(
-                tr("Current treatment cost per acre (₹, optional)"),
-                min_value=0.0, value=0.0, step=100.0, key="advisor_current_cost",
-            )
-        preference_col, budget_col = st.columns(2)
-        with preference_col:
-            preference = st.selectbox(
-                tr("Treatment preference"),
-                [tr("Any verified option"), tr("Organic or biological"), tr("Chemical")],
-                key="advisor_preference",
-            )
-        with budget_col:
-            max_cost = st.number_input(tr("Maximum cost per acre (₹)"), min_value=0.0, value=0.0, step=100.0, key="advisor_budget")
-        submitted = st.form_submit_button(tr("Find verified options"), type="primary", use_container_width=True)
+        submitted = st.form_submit_button(tr("Find guidance"), type="primary", use_container_width=True)
 
     if submitted:
-        if not target_issue.strip():
-            st.warning(tr("Review the crop, target, label status, and evidence source before comparing eligible options."))
-        elif catalog_error:
-            st.warning(tr("A verified product catalog is not available in this deployment."))
-        elif catalog.empty:
-            st.info(tr("No expert-reviewed product catalog is configured, so the app will not suggest a pesticide or fertilizer yet."))
+        product_type = "Pesticide" if selected_type == tr("Pesticide") else "Fertilizer"
+        if product_type == "Pesticide" and not target_issue.strip():
+            st.warning(tr("No source-matched guidance was found for this crop and issue. Confirm the problem with your local KVK or agricultural expert before treatment."))
         else:
-            product_type = "Pesticide" if selected_type == tr("Pesticide") else "Fertilizer"
-            growth_stage = next((key for key, label in stage_labels.items() if label == growth_stage_label), "Not sure")
-            season = next((key for key, label in season_labels.items() if label == season_label), "Not sure")
-            results = rank_protection_options(
-                catalog, crop, target_issue, product_type, preference, max_cost,
-                growth_stage, season, str(profile.get("district", "")), str(profile.get("soil_type", "")),
-            )
-            if results.empty:
-                st.info(tr("No catalog option matches this crop, issue, preference, and budget. No recommendation was generated."))
+            guidance = load_advisory_guidance()
+            recommendation = find_advisory_guidance(guidance, product_type, crop, target_issue)
+            if recommendation is None:
+                st.info(tr("No source-matched guidance was found for this crop and issue. Confirm the problem with your local KVK or agricultural expert before treatment."))
             else:
-                st.subheader(tr("Verified catalog options"))
-                cards = st.columns(len(results))
-                for rank, (col, (_, item)) in enumerate(zip(cards, results.iterrows()), start=1):
-                    with col:
-                        if rank == 1:
-                            st.markdown(f"⭐ **{tr('Best value')}**")
-                        st.markdown(f"**{item['product_name']}**")
-                        if current_product.strip():
-                            st.caption(f"{tr('Compared with current treatment')}: {current_product}")
-                        st.metric(tr("Expected effectiveness"), f"{item['effectiveness_score']:.0f}%")
-                        st.metric(tr("Estimated cost per acre"), f"₹{item['cost_per_acre']:,.0f}")
-                        st.caption(f"{item['active_ingredient']} · {item['product_type']}")
-                        st.caption(f"{tr('Source date')}: {item['source_date']}")
-                        st.link_button(tr("Label source"), item["label_url"], use_container_width=True)
-                        st.link_button(tr("Evidence source"), item["evidence_url"], use_container_width=True)
-                        if current_cost > 0:
-                            saving = current_cost - float(item["cost_per_acre"])
-                            st.caption(f"{tr('Compared with current treatment')}: ₹{saving:,.0f}/acre")
-                        st.caption(f"{tr('Estimated total cost')}: ₹{float(item['cost_per_acre']) * farm_area:,.0f} for {farm_area:g} acres")
+                st.subheader(tr("Source-linked guidance"))
+                st.markdown(f"### {tr(recommendation['title'])}")
+                st.markdown(f"**{tr('Suggested field actions')}**")
+                st.write(tr(recommendation["action"]))
+                st.caption(tr("Open the current ICAR source and confirm local suitability before acting."))
+                st.link_button(tr(recommendation["source_label"]), recommendation["source_url"], use_container_width=True)
+                st.caption(f"{tr('Source date')}: {recommendation['source_date']}")
+            st.caption(tr("No pesticide or fertilizer brand, dose, or rate is recommended by this guide."))
 
-    st.caption(tr("This tool does not diagnose the problem or generate pesticide doses. Use only the current registered label for the selected crop and target. If symptoms are uncertain, consult a local KVK or agricultural expert before treatment."))
+            if catalog_error:
+                st.warning(tr("A verified product catalog is not available in this deployment."))
+            elif not catalog.empty:
+                growth_stage = next((key for key, label in stage_labels.items() if label == growth_stage_label), "Not sure")
+                season = next((key for key, label in season_labels.items() if label == season_label), "Not sure")
+                results = rank_protection_options(
+                    catalog, crop, target_issue, product_type, tr("Any verified option"), 0,
+                    growth_stage, season, str(profile.get("district", "")), str(profile.get("soil_type", "")),
+                )
+                if not results.empty:
+                    st.subheader(tr("Verified catalog options"))
+                    cards = st.columns(len(results))
+                    for rank, (col, (_, item)) in enumerate(zip(cards, results.iterrows()), start=1):
+                        with col:
+                            if rank == 1:
+                                st.markdown(f"⭐ **{tr('Best value')}**")
+                            st.markdown(f"**{item['product_name']}**")
+                            st.metric(tr("Expected effectiveness"), f"{item['effectiveness_score']:.0f}%")
+                            st.metric(tr("Estimated cost per acre"), f"₹{item['cost_per_acre']:,.0f}")
+                            st.caption(f"{item['active_ingredient']} · {item['product_type']}")
+                            st.caption(f"{tr('Source date')}: {item['source_date']}")
+                            st.link_button(tr("Label source"), item["label_url"], use_container_width=True)
+                            st.link_button(tr("Evidence source"), item["evidence_url"], use_container_width=True)
+
+    st.caption(tr("This is practical guidance, not a diagnosis. If symptoms are uncertain or spreading, consult your local KVK before treatment."))
     source_col1, source_col2 = st.columns(2)
     with source_col1:
         st.link_button(
@@ -1219,7 +1264,7 @@ def render_protection_advisor(crops: list[str], default_crop: str, profile: dict
     with source_col2:
         st.link_button(
             tr("Open ICAR crop-protection guidance"),
-            "https://icar.gov.in/en/establishment-ict-enabled-ipm-model-village-empowering-scheduled-caste-farmers-through-digital",
+            "https://icar.gov.in/sites/default/files/2023-02/Selected-Agricultural-Technologies-A%20Compendium.pdf",
             use_container_width=True,
         )
 
