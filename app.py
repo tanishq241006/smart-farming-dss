@@ -224,6 +224,40 @@ HINDI = {
     "Open ICAR crop-protection guidance": "ICAR फसल-सुरक्षा मार्गदर्शन खोलें",
     "A verified product catalog is not available in this deployment.": "इस तैनाती में जाँची हुई उत्पाद सूची उपलब्ध नहीं है।",
     "Review the crop, target, label status, and evidence source before comparing eligible options.": "योग्य विकल्पों की तुलना से पहले फसल, लक्ष्य, लेबल स्थिति और साक्ष्य स्रोत जाँचें।",
+    "Official label match, not a best-product prediction. Comparative efficacy and price data are not available.": "यह आधिकारिक लेबल से मेल है, सर्वोत्तम उत्पाद का अनुमान नहीं। तुलना योग्य प्रभावशीलता और कीमत का डेटा उपलब्ध नहीं है।",
+    "Pest / disease or nutrient issue": "कीट / रोग या पोषक समस्या",
+    "Other (describe)": "अन्य (विवरण दें)",
+    "Describe the other issue": "दूसरी समस्या का विवरण दें",
+    "For example, describe the pest or visible symptoms": "उदाहरण: कीट या दिखाई देने वाले लक्षण बताएँ",
+    "General nutrient planning": "सामान्य पोषक योजना",
+    "Fruit and shoot borer": "फल एवं तना छेदक",
+    "Fruit borer": "फल छेदक",
+    "Company": "कंपनी",
+    "Brand": "ब्रांड",
+    "Active ingredient": "सक्रिय घटक",
+    "days": "दिन",
+    "hours": "घंटे",
+    "Source checked": "स्रोत जाँचा गया",
+    "Describe the issue before requesting guidance.": "सलाह लेने से पहले समस्या का विवरण दें।",
+    "Official label match": "आधिकारिक लेबल से मेल",
+    "Label application rate": "लेबल के अनुसार उपयोग दर",
+    "Spray water volume": "छिड़काव के पानी की मात्रा",
+    "Pre-harvest interval": "कटाई से पहले प्रतीक्षा अवधि",
+    "Re-entry interval": "खेत में दोबारा प्रवेश का अंतराल",
+    "Label crop stage": "लेबल में फसल की अवस्था",
+    "Maximum applications": "अधिकतम छिड़काव",
+    "Application interval": "छिड़काव का अंतराल",
+    "Safety information from label": "लेबल की सुरक्षा जानकारी",
+    "PPQS label source": "PPQS लेबल स्रोत",
+    "Select a label-listed vegetative, flowering, or fruiting stage to view this rate.": "यह दर देखने के लिए लेबल में दी गई वानस्पतिक, फूल या फल अवस्था चुनें।",
+    "No official label match was found for this crop and issue. Ask your local KVK to confirm an appropriate option.": "इस फसल और समस्या के लिए कोई आधिकारिक लेबल मेल नहीं मिला। उचित विकल्प की पुष्टि के लिए स्थानीय कृषि विज्ञान केंद्र से पूछें।",
+    "Rate from the regional fertilizer source": "क्षेत्रीय उर्वरक स्रोत की दर",
+    "N:P₂O₅:K₂O nutrient rate (kg/ha)": "N:P₂O₅:K₂O पोषक दर (किग्रा/हेक्टेयर)",
+    "Farmyard manure": "गोबर की खाद",
+    "Additional input": "अतिरिक्त इनपुट",
+    "This is a regional nutrient schedule, not a fertilizer-bag rate. Adjust it using your current Soil Health Card and local KVK or university advice.": "यह क्षेत्रीय पोषक कार्यक्रम है, उर्वरक की बोरियों की दर नहीं। वर्तमान मृदा स्वास्थ्य कार्ड और स्थानीय कृषि विज्ञान केंद्र या विश्वविद्यालय की सलाह के अनुसार समायोजित करें।",
+    "No crop, state, and season-matched fertilizer rate is in the verified dataset. Use a current soil test and local KVK or State Agricultural University recommendation; no rate has been guessed.": "जाँचे हुए डेटा में फसल, राज्य और मौसम से मेल खाती उर्वरक दर नहीं है। वर्तमान मिट्टी परीक्षण और स्थानीय कृषि विज्ञान केंद्र या राज्य कृषि विश्वविद्यालय की सलाह लें; कोई दर अनुमान से नहीं दी गई है।",
+    "These are exact label details, not a comparative recommendation. Confirm the registration and all directions on the original product pack before purchase or use.": "ये लेबल के सटीक विवरण हैं, तुलना आधारित सिफारिश नहीं। खरीद या उपयोग से पहले मूल पैक पर पंजीकरण और सभी निर्देशों की पुष्टि करें।",
     "Market price trend": "मंडी भाव का रुझान",
     "Average reported modal price in ₹/quintal for the selected markets. This shows historical observations, not a forecast.": "चुनी हुई मंडियों का औसत रिपोर्ट किया गया भाव ₹/क्विंटल में। यह पुराने भाव दिखाता है, पूर्वानुमान नहीं।",
     "Historical chart appears when multiple reporting dates are available.": "कई रिपोर्ट तारीख़ें उपलब्ध होने पर ऐतिहासिक चार्ट दिखेगा।",
@@ -1034,10 +1068,14 @@ def render_login_page() -> None:
 
 
 PROTECTION_CATALOG_COLUMNS = {
-    "product_name", "product_type", "crop", "target_issue", "active_ingredient",
-    "label_verified", "effectiveness_score", "cost_per_acre", "organic",
-    "label_url", "evidence_source", "evidence_url", "source_date",
-    "growth_stage", "season", "district", "soil_type",
+    "product_name", "company", "brand_name", "crop", "target_issue", "active_ingredient",
+    "label_verified", "label_rate", "water_volume", "crop_stage", "pre_harvest_days",
+    "re_entry_hours", "max_applications", "application_interval", "safety_note",
+    "label_url", "source_name", "source_checked_on",
+}
+FERTILIZER_RATE_COLUMNS = {
+    "crop", "state", "season", "n_kg_ha", "p2o5_kg_ha", "k2o_kg_ha", "fym_rate",
+    "other_input", "source_note", "source_label", "source_url", "source_year",
 }
 
 
@@ -1096,7 +1134,7 @@ def find_advisory_guidance(guidance: pd.DataFrame, product_type: str, crop: str,
 
 
 def load_protection_catalog() -> tuple[pd.DataFrame, str | None]:
-    """Read only catalog rows with official label links and validated scores."""
+    """Read pesticide rates from official PPQS label records; never infer efficacy."""
     if not PROTECTION_CATALOG.exists():
         return pd.DataFrame(columns=sorted(PROTECTION_CATALOG_COLUMNS)), None
     try:
@@ -1108,118 +1146,147 @@ def load_protection_catalog() -> tuple[pd.DataFrame, str | None]:
 
     truthy = {"1", "true", "yes", "approved", "verified"}
     catalog["label_verified"] = catalog["label_verified"].str.strip().str.casefold().isin(truthy)
-    catalog["organic"] = catalog["organic"].str.strip().str.casefold().isin(truthy)
-    catalog["effectiveness_score"] = pd.to_numeric(catalog["effectiveness_score"], errors="coerce")
-    catalog["cost_per_acre"] = pd.to_numeric(catalog["cost_per_acre"], errors="coerce")
+    for field in ("pre_harvest_days", "re_entry_hours", "max_applications"):
+        catalog[field] = pd.to_numeric(catalog[field], errors="coerce")
     label_ok = catalog["label_url"].map(lambda url: is_official_source_url(url, ("ppqs.gov.in",)))
-    evidence_ok = catalog["evidence_url"].map(
-        lambda url: is_official_source_url(url, ("ppqs.gov.in", "icar.gov.in"))
-    )
     required_text = (
-        "product_name", "product_type", "crop", "target_issue", "active_ingredient",
-        "evidence_source", "source_date",
+        "product_name", "company", "crop", "target_issue", "active_ingredient", "label_rate",
+        "water_volume", "crop_stage", "application_interval", "safety_note", "source_name", "source_checked_on",
     )
     text_complete = catalog[list(required_text)].apply(
         lambda column: column.astype(str).str.strip().ne("")
     ).all(axis=1)
-    catalog = catalog[
-        catalog["label_verified"] & label_ok & evidence_ok
-        & catalog["effectiveness_score"].between(0, 100)
-        & catalog["cost_per_acre"].ge(0)
-        & text_complete
-    ].copy()
+    numeric_complete = catalog[["pre_harvest_days", "re_entry_hours", "max_applications"]].notna().all(axis=1)
+    catalog = catalog[catalog["label_verified"] & label_ok & text_complete & numeric_complete].copy()
     return catalog, None
 
 
-def rank_protection_options(
-    catalog: pd.DataFrame,
-    crop: str,
-    target_issue: str,
-    product_type: str,
-    preference: str,
-    max_cost_per_acre: float,
-    growth_stage: str,
-    season: str,
-    district: str,
-    soil_type: str,
-) -> pd.DataFrame:
-    """Filter exact crop/issue label matches, then rank validated catalog scores and cost."""
+def find_label_matches(catalog: pd.DataFrame, crop: str, target_issue: str, growth_stage: str) -> pd.DataFrame:
+    """Return exact crop/target matches only when the entered growth stage fits the label."""
     if catalog.empty or not target_issue.strip():
         return catalog.iloc[0:0].copy()
-    crop_match = catalog["crop"].str.strip().str.casefold().eq(crop.strip().casefold())
-    issue_match = catalog["target_issue"].str.strip().str.casefold().eq(target_issue.strip().casefold())
-    type_match = catalog["product_type"].str.strip().str.casefold().eq(product_type.casefold())
-    eligible = catalog[crop_match & issue_match & type_match].copy()
-    for field, value in (("growth_stage", growth_stage), ("season", season), ("district", district), ("soil_type", soil_type)):
-        if value and field in eligible.columns:
-            field_values = eligible[field].str.strip().str.casefold()
-            context_match = field_values.eq("") | field_values.eq(value.strip().casefold())
-            eligible = eligible[context_match]
-    if preference == tr("Organic or biological"):
-        eligible = eligible[eligible["organic"]]
-    elif preference == tr("Chemical"):
-        eligible = eligible[~eligible["organic"]]
-    if max_cost_per_acre > 0:
-        eligible = eligible[eligible["cost_per_acre"] <= max_cost_per_acre]
-    if eligible.empty:
-        return eligible
+    normalized_issue = " ".join(target_issue.strip().casefold().replace("-", " ").split())
+    aliases = {
+        ("brinjal", "fruit and shoot borer"): {"fruit and shoot borer", "shoot and fruit borer", "brinjal fruit and shoot borer", "brinjal shoot and fruit borer", "leucinodes orbonalis"},
+        ("tomato", "fruit borer"): {"fruit borer", "tomato fruit borer", "helicoverpa armigera"},
+    }
+    canonical_issue = next(
+        (issue for (known_crop, issue), names in aliases.items()
+         if crop.strip().casefold() == known_crop and normalized_issue in names),
+        normalized_issue,
+    )
+    eligible = catalog[
+        catalog["crop"].str.strip().str.casefold().eq(crop.strip().casefold())
+        & catalog["target_issue"].str.strip().str.casefold().eq(canonical_issue)
+    ].copy()
+    label_stages = eligible["crop_stage"].str.strip().str.casefold()
+    stage = growth_stage.strip().casefold()
+    allowed_stages = {"vegetative", "flowering", "fruiting", "not sure"}
+    stage_matches = label_stages.str.contains("all stages", na=False) | (
+        label_stages.str.contains("vegetative to reproductive", na=False) & (stage in allowed_stages)
+    )
+    return eligible[stage_matches].copy()
 
-    max_cost = max(float(eligible["cost_per_acre"].max()), 1.0)
-    eligible["cost_score"] = 100 * (1 - eligible["cost_per_acre"] / max_cost)
-    eligible["value_score"] = 0.7 * eligible["effectiveness_score"] + 0.3 * eligible["cost_score"]
-    return eligible.sort_values(["value_score", "effectiveness_score", "cost_per_acre"], ascending=[False, False, True]).head(3)
+
+def load_fertilizer_rates() -> pd.DataFrame:
+    """Load regional nutrient rates only when linked to an official ICAR source."""
+    path = ROOT / "crop_fertilizer_rates.csv"
+    if not path.exists():
+        return pd.DataFrame(columns=sorted(FERTILIZER_RATE_COLUMNS))
+    try:
+        rates = pd.read_csv(path, dtype=str).fillna("")
+    except (OSError, pd.errors.ParserError, UnicodeDecodeError):
+        return pd.DataFrame(columns=sorted(FERTILIZER_RATE_COLUMNS))
+    if not FERTILIZER_RATE_COLUMNS.issubset(rates.columns):
+        return pd.DataFrame(columns=sorted(FERTILIZER_RATE_COLUMNS))
+    source_ok = rates["source_url"].map(lambda url: is_official_source_url(url, ("icar.gov.in",)))
+    required_text = ["crop", "state", "season", "fym_rate", "other_input", "source_note", "source_label", "source_year"]
+    complete = rates[required_text].apply(lambda column: column.astype(str).str.strip().ne("")).all(axis=1)
+    for field in ("n_kg_ha", "p2o5_kg_ha", "k2o_kg_ha"):
+        rates[field] = pd.to_numeric(rates[field], errors="coerce")
+    numeric_ok = rates[["n_kg_ha", "p2o5_kg_ha", "k2o_kg_ha"]].notna().all(axis=1)
+    return rates[source_ok & complete & numeric_ok].copy()
+
+
+def find_fertilizer_rate(rates: pd.DataFrame, crop: str, state: str, season: str) -> pd.Series | None:
+    if rates.empty:
+        return None
+    matches = rates[
+        rates["crop"].str.strip().str.casefold().eq(crop.strip().casefold())
+        & rates["state"].str.strip().str.casefold().eq(state.strip().casefold())
+        & rates["season"].str.strip().str.casefold().eq(season.strip().casefold())
+    ]
+    return matches.iloc[0] if not matches.empty else None
 
 
 def render_protection_advisor(crops: list[str], default_crop: str, profile: dict) -> None:
-    """Show source-backed crop guidance and only rank verified products when available."""
+    """Show crop-specific issue choices and source-verified label/rate details."""
     st.header(tr("Plan a safer crop-protection choice"))
     st.caption(tr("Get practical, source-linked crop guidance. Product and dose suggestions are shown only when current official evidence is available."))
     catalog, catalog_error = load_protection_catalog()
+    guidance = load_advisory_guidance()
+    rates = load_fertilizer_rates()
     if catalog_error:
         st.error(catalog_error)
-    elif catalog.empty:
-        st.info(tr("No verified chemical product catalog is configured. Source-linked crop guidance is available below; chemical brands, doses, and effectiveness rankings remain disabled."))
-    else:
+    elif not catalog.empty:
         st.success(tr("Verified products loaded: {count}").format(count=len(catalog)))
 
     default_index = crops.index(default_crop) if default_crop in crops else 0
-    with st.form("crop_protection_advisor_form", border=True):
-        crop_col, type_col = st.columns(2)
-        with crop_col:
-            crop = st.selectbox(tr("Crop"), crops, index=default_index, key="advisor_crop")
-        with type_col:
-            selected_type = st.selectbox(tr("Product type"), [tr("Pesticide"), tr("Fertilizer")], key="advisor_type")
-        issue_col, stage_col = st.columns(2)
-        with issue_col:
-            target_issue = st.text_input(
-                tr("Observed pest, disease, or nutrient issue"),
-                help=tr("For pest guidance, enter the pest or disease you have observed. For fertilizer guidance, the issue is optional."),
-                key="advisor_issue",
-            )
-        stage_options = ["Seedling", "Vegetative", "Flowering", "Fruiting", "Not sure"]
-        stage_labels = {option: tr(option) for option in stage_options}
-        with stage_col:
-            growth_stage_label = st.selectbox(
-                tr("Growth stage"), list(stage_labels.values()), key="advisor_growth_stage",
-            )
-        season_col, _ = st.columns(2)
-        season_options = ["Kharif", "Rabi", "Zaid", "Other season", "Not sure"]
-        season_labels = {option: tr(option) for option in season_options}
-        with season_col:
-            season_label = st.selectbox(tr("Season"), list(season_labels.values()), key="advisor_season")
-        st.caption(f"{tr('District')}: {profile.get('district', '')}, {profile.get('state', '')} · {tr('Soil type')}: {tr(profile.get('soil_type', 'Not sure'))}")
-        submitted = st.form_submit_button(tr("Find guidance"), type="primary", use_container_width=True)
+    crop_col, type_col = st.columns(2)
+    with crop_col:
+        crop = st.selectbox(tr("Crop"), crops, index=default_index, key="advisor_crop")
+    with type_col:
+        selected_type = st.selectbox(tr("Product type"), [tr("Pesticide"), tr("Fertilizer")], key="advisor_type")
+    product_type = "Pesticide" if selected_type == tr("Pesticide") else "Fertilizer"
+
+    if product_type == "Pesticide":
+        crop_guidance = guidance[
+            guidance["product_type"].str.strip().str.casefold().eq("pesticide")
+            & guidance["crop"].str.strip().str.casefold().eq(crop.strip().casefold())
+        ] if not guidance.empty else guidance
+        catalog_issues = catalog.loc[
+            catalog["crop"].str.strip().str.casefold().eq(crop.strip().casefold()), "target_issue"
+        ].tolist() if not catalog.empty else []
+        issue_options = list(dict.fromkeys([*catalog_issues, *crop_guidance.get("target_issue", pd.Series(dtype=str)).tolist()]))
+        if "Other (describe)" not in issue_options:
+            issue_options.append("Other (describe)")
+    else:
+        issue_options = ["General nutrient planning", "Other (describe)"]
+
+    issue_labels = {option: tr(option) for option in issue_options}
+    issue_col, stage_col = st.columns(2)
+    with issue_col:
+        issue_choice_label = st.selectbox(
+            tr("Pest / disease or nutrient issue"),
+            list(issue_labels.values()),
+            key="advisor_issue_choice",
+        )
+    target_issue = next((key for key, label in issue_labels.items() if label == issue_choice_label), issue_choice_label)
+    if target_issue == "Other (describe)":
+        target_issue = st.text_input(
+            tr("Describe the other issue"),
+            placeholder=tr("For example, describe the pest or visible symptoms"),
+            key="advisor_custom_issue",
+        ).strip()
+    else:
+        st.session_state.pop("advisor_custom_issue", None)
+
+    stage_options = ["Seedling", "Vegetative", "Flowering", "Fruiting", "Not sure"]
+    stage_labels = {option: tr(option) for option in stage_options}
+    with stage_col:
+        growth_stage_label = st.selectbox(tr("Growth stage"), list(stage_labels.values()), key="advisor_growth_stage")
+    season_options = ["Kharif", "Rabi", "Zaid", "Other season", "Not sure"]
+    season_labels = {option: tr(option) for option in season_options}
+    season_label = st.selectbox(tr("Season"), list(season_labels.values()), key="advisor_season")
+    st.caption(f"{tr('District')}: {profile.get('district', '')}, {profile.get('state', '')} · {tr('Soil type')}: {tr(profile.get('soil_type', 'Not sure'))}")
+    submitted = st.button(tr("Find guidance"), type="primary", use_container_width=True)
 
     if submitted:
-        product_type = "Pesticide" if selected_type == tr("Pesticide") else "Fertilizer"
-        if product_type == "Pesticide" and not target_issue.strip():
-            st.warning(tr("No source-matched guidance was found for this crop and issue. Confirm the problem with your local KVK or agricultural expert before treatment."))
+        if target_issue == "Other (describe)" or not target_issue:
+            st.warning(tr("Describe the issue before requesting guidance."))
         else:
-            guidance = load_advisory_guidance()
             recommendation = find_advisory_guidance(guidance, product_type, crop, target_issue)
-            if recommendation is None:
-                st.info(tr("No source-matched guidance was found for this crop and issue. Confirm the problem with your local KVK or agricultural expert before treatment."))
-            else:
+            if recommendation is not None:
                 st.subheader(tr("Source-linked guidance"))
                 st.markdown(f"### {tr(recommendation['title'])}")
                 st.markdown(f"**{tr('Suggested field actions')}**")
@@ -1227,31 +1294,51 @@ def render_protection_advisor(crops: list[str], default_crop: str, profile: dict
                 st.caption(tr("Open the current ICAR source and confirm local suitability before acting."))
                 st.link_button(tr(recommendation["source_label"]), recommendation["source_url"], use_container_width=True)
                 st.caption(f"{tr('Source date')}: {recommendation['source_date']}")
-            st.caption(tr("No pesticide or fertilizer brand, dose, or rate is recommended by this guide."))
 
-            if catalog_error:
-                st.warning(tr("A verified product catalog is not available in this deployment."))
-            elif not catalog.empty:
+            if product_type == "Pesticide":
                 growth_stage = next((key for key, label in stage_labels.items() if label == growth_stage_label), "Not sure")
-                season = next((key for key, label in season_labels.items() if label == season_label), "Not sure")
-                results = rank_protection_options(
-                    catalog, crop, target_issue, product_type, tr("Any verified option"), 0,
-                    growth_stage, season, str(profile.get("district", "")), str(profile.get("soil_type", "")),
-                )
-                if not results.empty:
-                    st.subheader(tr("Verified catalog options"))
-                    cards = st.columns(len(results))
-                    for rank, (col, (_, item)) in enumerate(zip(cards, results.iterrows()), start=1):
-                        with col:
-                            if rank == 1:
-                                st.markdown(f"⭐ **{tr('Best value')}**")
-                            st.markdown(f"**{item['product_name']}**")
-                            st.metric(tr("Expected effectiveness"), f"{item['effectiveness_score']:.0f}%")
-                            st.metric(tr("Estimated cost per acre"), f"₹{item['cost_per_acre']:,.0f}")
-                            st.caption(f"{item['active_ingredient']} · {item['product_type']}")
-                            st.caption(f"{tr('Source date')}: {item['source_date']}")
-                            st.link_button(tr("Label source"), item["label_url"], use_container_width=True)
-                            st.link_button(tr("Evidence source"), item["evidence_url"], use_container_width=True)
+                matches = find_label_matches(catalog, crop, target_issue, growth_stage)
+                if matches.empty:
+                    st.info(tr("No official label match was found for this crop and issue. Ask your local KVK to confirm an appropriate option."))
+                else:
+                    st.subheader(tr("Official label match, not a best-product prediction. Comparative efficacy and price data are not available."))
+                    for _, item in matches.iterrows():
+                        with st.container(border=True):
+                            st.markdown(f"### {item['product_name']}")
+                            st.markdown(f"**{tr('Company')}: {item['company']}**")
+                            if str(item.get("brand_name", "")).strip():
+                                st.caption(f"{tr('Brand')}: {item['brand_name']}")
+                            st.caption(f"{tr('Active ingredient')}: {item['active_ingredient']}")
+                            dose_col, water_col = st.columns(2)
+                            dose_col.metric(tr("Label application rate"), item["label_rate"])
+                            water_col.metric(tr("Spray water volume"), item["water_volume"])
+                            details_left, details_right = st.columns(2)
+                            details_left.write(f"**{tr('Pre-harvest interval')}:** {item['pre_harvest_days']:g} {tr('days')}")
+                            details_right.write(f"**{tr('Re-entry interval')}:** {item['re_entry_hours']:g} {tr('hours')}")
+                            st.write(f"**{tr('Label crop stage')}:** {item['crop_stage']}")
+                            st.write(f"**{tr('Maximum applications')}:** {item['max_applications']:g} · **{tr('Application interval')}:** {item['application_interval']}")
+                            st.warning(f"{tr('Safety information from label')}: {item['safety_note']}")
+                            st.link_button(tr("PPQS label source"), item["label_url"], use_container_width=True)
+                            st.caption(f"{tr('Source checked')}: {item['source_checked_on']} · {item['source_name']}")
+                    st.caption(tr("These are exact label details, not a comparative recommendation. Confirm the registration and all directions on the original product pack before purchase or use."))
+            else:
+                fertilizer_match = find_fertilizer_rate(rates, crop, str(profile.get("state", "")), next((key for key, label in season_labels.items() if label == season_label), "Not sure"))
+                if fertilizer_match is not None:
+                    st.subheader(tr("Rate from the regional fertilizer source"))
+                    st.metric(
+                        tr("N:P₂O₅:K₂O nutrient rate (kg/ha)"),
+                        f"{fertilizer_match['n_kg_ha']:g}:{fertilizer_match['p2o5_kg_ha']:g}:{fertilizer_match['k2o_kg_ha']:g}",
+                    )
+                    left, right = st.columns(2)
+                    left.write(f"**{tr('Farmyard manure')}:** {fertilizer_match['fym_rate']}")
+                    right.write(f"**{tr('Additional input')}:** {fertilizer_match['other_input']}")
+                    st.write(f"{fertilizer_match['source_note']}")
+                    st.warning(tr("This is a regional nutrient schedule, not a fertilizer-bag rate. Adjust it using your current Soil Health Card and local KVK or university advice."))
+                    st.link_button(f"{tr(fertilizer_match['source_label'])} ({fertilizer_match['source_year']})", fertilizer_match["source_url"], use_container_width=True)
+                else:
+                    st.info(tr("No crop, state, and season-matched fertilizer rate is in the verified dataset. Use a current soil test and local KVK or State Agricultural University recommendation; no rate has been guessed."))
+                    if recommendation is None:
+                        st.write(tr("Use a current Soil Health Card or soil-test report to plan balanced nutrients for the crop and growth stage. Ask your local KVK or State Agricultural University for the applicable recommendation; soil texture alone cannot determine a safe fertilizer product or rate."))
 
     st.caption(tr("This is practical guidance, not a diagnosis. If symptoms are uncertain or spreading, consult your local KVK before treatment."))
     source_col1, source_col2 = st.columns(2)
