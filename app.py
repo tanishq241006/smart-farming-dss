@@ -1486,6 +1486,7 @@ def normalize_issue_phrase(value: str) -> str:
     text = re.sub(r"\bsemi\s+loopers?\b", "semilooper", text)
     text = re.sub(r"\bshoot\s+and\s+fruit\s+borer\b", "fruit shoot borer", text)
     text = re.sub(r"\bfruit\s+and\s+shoot\s+borer\b", "fruit shoot borer", text)
+    text = re.sub(r"\band\b", " ", text)
     text = re.sub(r"[^a-z0-9]+", " ", text)
     words = []
     for word in text.split():
@@ -1499,7 +1500,7 @@ def normalize_issue_phrase(value: str) -> str:
 
 def issue_terms(value: str) -> list[str]:
     """Split a manufacturer-listed target into the individual supported pests."""
-    terms = re.split(r"[,;/]|\band\b", str(value), flags=re.I)
+    terms = re.split(r"[,;/]", str(value), flags=re.I)
     return [phrase for term in terms if (phrase := normalize_issue_phrase(term))]
 
 
