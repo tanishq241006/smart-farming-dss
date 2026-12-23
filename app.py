@@ -27,6 +27,7 @@ PROTECTION_CATALOG = ROOT / "crop_protection_catalog.csv"
 BRAND_COMPARISON_CATALOG = ROOT / "crop_brand_comparisons.csv"
 ADVISORY_GUIDANCE = ROOT / "crop_advisory_guidance.csv"
 MUP_USE_CATALOG = ROOT / "mup_registered_uses.csv"
+FERTILIZER_PRODUCT_CATALOG = ROOT / "fertilizer_product_catalog.csv"
 USER_DB = ROOT / "app_users.sqlite3"
 PASSWORD_ROUNDS = 310_000
 
@@ -162,10 +163,12 @@ HINDI = {
     "Market dashboard": "मंडी डैशबोर्ड",
     "Pesticide & fertilizer advisor": "कीटनाशक और उर्वरक सलाह",
     "Pesticide and fertilizer advisor": "कीटनाशक और उर्वरक सलाह",
-    "Plan a safer crop-protection choice": "फसल सुरक्षा का सुरक्षित विकल्प चुनें",
+    "Plan a safer crop-protection and fertilizer choice": "फसल सुरक्षा और उर्वरक का सुरक्षित विकल्प चुनें",
     "Crop protection choices from the MUP registered-use tables": "MUP पंजीकृत उपयोग तालिकाओं से फसल सुरक्षा विकल्प",
-    "Choose the crop, pesticide group, and pest or disease from the lists. The description field appears only for Other.": "सूची से फसल, कीटनाशक समूह और कीट या रोग चुनें। विवरण वाला बॉक्स केवल अन्य चुनने पर दिखेगा।",
+    "Choose a crop and product type. For pesticides, select the listed pest or disease. For fertilizer, select the grade from your soil test or crop plan.": "फसल और उत्पाद प्रकार चुनें। कीटनाशक के लिए सूची से कीट या रोग चुनें। उर्वरक के लिए मिट्टी परीक्षण या फसल योजना का ग्रेड चुनें।",
+    "Select a fertilizer grade from your Soil Health Card, soil test, or local crop recommendation. The brand list does not calculate a crop dose.": "मृदा स्वास्थ्य कार्ड, मिट्टी परीक्षण या स्थानीय फसल सलाह से उर्वरक ग्रेड चुनें। ब्रांड सूची फसल की मात्रा की गणना नहीं करती।",
     "Pesticide group": "कीटनाशक समूह",
+    "Source-linked pesticide and fertilizer guidance": "स्रोत सहित कीटनाशक और उर्वरक सलाह",
     "Pest or disease": "कीट या रोग",
     "Select a pest or disease": "कीट या रोग चुनें",
     "Other": "अन्य",
@@ -177,6 +180,7 @@ HINDI = {
     "MUP registered composition": "MUP में पंजीकृत घटक",
     "MUP source": "MUP स्रोत",
     "Verified brand mapping": "जाँचा हुआ ब्रांड मिलान",
+    "Company-listed crop and target": "कंपनी के अनुसार फसल और लक्षित कीट",
     "No verified brand mapping was found for this exact composition and crop issue.": "इस घटक और फसल समस्या के लिए जाँचा हुआ ब्रांड मिलान नहीं मिला।",
     "Company product claim": "कंपनी का उत्पाद दावा",
     "Brand information is a company claim, not independent comparative efficacy evidence. Confirm the current pack label before use.": "ब्रांड की जानकारी कंपनी का दावा है, स्वतंत्र तुलनात्मक प्रभावशीलता प्रमाण नहीं। उपयोग से पहले वर्तमान पैक लेबल की पुष्टि करें।",
@@ -194,6 +198,17 @@ HINDI = {
     "Product type": "उत्पाद का प्रकार",
     "Pesticide": "कीटनाशक",
     "Fertilizer": "उर्वरक",
+    "Fertilizer grade / composition": "उर्वरक ग्रेड / संरचना",
+    "Choose a fertilizer grade": "उर्वरक ग्रेड चुनें",
+    "Brand product matches": "ब्रांड उत्पाद से मेल",
+    "Product composition": "उत्पाद की संरचना",
+    "Product type / application": "उत्पाद प्रकार / उपयोग",
+    "Manufacturer product page": "निर्माता का उत्पाद पृष्ठ",
+    "Market listing": "बाज़ार सूची",
+    "Manufacturer-listed in India; local dealer stock is not checked. Confirm the product composition and availability with a licensed dealer.": "भारत में निर्माता की सूची में है; स्थानीय डीलर का स्टॉक जाँचा नहीं गया है। लाइसेंस प्राप्त डीलर से उत्पाद की संरचना और उपलब्धता की पुष्टि करें।",
+    "This is a product-composition lookup, not a crop-specific dose. Use a grade only when it matches your soil test or local crop recommendation.": "यह उत्पाद की संरचना खोज है, फसल-विशिष्ट मात्रा नहीं। ग्रेड का उपयोग तभी करें जब वह मिट्टी परीक्षण या स्थानीय फसल सलाह से मेल खाता हो।",
+    "No fertilizer brand is listed for this composition in the verified product catalog.": "जाँची हुई उत्पाद सूची में इस संरचना का कोई उर्वरक ब्रांड दर्ज नहीं है।",
+    "Choose a fertilizer grade to see branded products with that composition.": "इस संरचना के ब्रांडेड उत्पाद देखने के लिए उर्वरक ग्रेड चुनें।",
     "Observed pest, disease, or nutrient issue": "दिखाई दिया कीट, रोग या पोषक समस्या",
     "For pest guidance, enter the pest or disease you have observed. For fertilizer guidance, the issue is optional.": "कीट सलाह के लिए दिखाई दिए कीट या रोग का नाम लिखें। उर्वरक सलाह के लिए समस्या लिखना वैकल्पिक है।",
     "Growth stage": "विकास अवस्था",
@@ -1130,10 +1145,14 @@ FERTILIZER_RATE_COLUMNS = {
     "crop", "state", "season", "n_kg_ha", "p2o5_kg_ha", "k2o_kg_ha", "fym_rate",
     "other_input", "source_note", "source_label", "source_url", "source_year",
 }
+FERTILIZER_PRODUCT_COLUMNS = {
+    "grade_label", "product_name", "brand_name", "company", "composition", "application_type",
+    "manufacturer_url", "market_listing_url", "source_checked_on",
+}
 
 
 def is_official_source_url(value: str, allowed_domains: tuple[str, ...]) -> bool:
-    """Accept HTTPS source links from the named Indian government domains only."""
+    """Accept HTTPS source links only from explicitly allowed domains."""
     parsed = urlparse(str(value).strip())
     host = (parsed.hostname or "").lower()
     return parsed.scheme == "https" and any(host == domain or host.endswith(f".{domain}") for domain in allowed_domains)
@@ -1377,6 +1396,55 @@ def find_fertilizer_rate(rates: pd.DataFrame, crop: str, state: str, season: str
     return matches.iloc[0] if not matches.empty else None
 
 
+def load_fertilizer_product_catalog() -> pd.DataFrame:
+    """Load branded fertilizer products only from official manufacturer sources."""
+    if not FERTILIZER_PRODUCT_CATALOG.exists():
+        return pd.DataFrame(columns=sorted(FERTILIZER_PRODUCT_COLUMNS))
+    try:
+        products = pd.read_csv(FERTILIZER_PRODUCT_CATALOG, dtype=str).fillna("")
+    except (OSError, pd.errors.ParserError, UnicodeDecodeError):
+        return pd.DataFrame(columns=sorted(FERTILIZER_PRODUCT_COLUMNS))
+    if not FERTILIZER_PRODUCT_COLUMNS.issubset(products.columns):
+        return pd.DataFrame(columns=sorted(FERTILIZER_PRODUCT_COLUMNS))
+    required = [
+        "grade_label", "product_name", "brand_name", "company", "composition", "application_type",
+        "manufacturer_url", "source_checked_on",
+    ]
+    complete = products[required].apply(lambda column: column.astype(str).str.strip().ne("")).all(axis=1)
+    manufacturer_domains = ("iffco.in", "kribhco.net", "coromandel.biz", "paradeepphosphates.com")
+    manufacturer_ok = products["manufacturer_url"].map(lambda url: is_official_source_url(url, manufacturer_domains))
+    listing_ok = products["market_listing_url"].str.strip().eq("") | products["market_listing_url"].map(
+        lambda url: is_official_source_url(url, ("iffcobazar.co.in",))
+    )
+    return products[complete & manufacturer_ok & listing_ok].copy()
+
+
+def find_fertilizer_product_matches(products: pd.DataFrame, grade_label: str) -> pd.DataFrame:
+    if products.empty or not str(grade_label).strip():
+        return products.iloc[0:0].copy()
+    return products[products["grade_label"].str.strip().str.casefold().eq(grade_label.strip().casefold())].copy()
+
+
+def render_fertilizer_product_matches(products: pd.DataFrame, grade_label: str) -> None:
+    matches = find_fertilizer_product_matches(products, grade_label)
+    if matches.empty:
+        st.info(tr("No fertilizer brand is listed for this composition in the verified product catalog."))
+        return
+    st.subheader(tr("Brand product matches"))
+    st.caption(tr("This is a product-composition lookup, not a crop-specific dose. Use a grade only when it matches your soil test or local crop recommendation."))
+    for _, item in matches.iterrows():
+        with st.container(border=True):
+            st.markdown(f"### {item['brand_name']} · {item['product_name']}")
+            st.write(f"**{tr('Company')}:** {item['company']}")
+            st.write(f"**{tr('Product composition')}:** {item['composition']}")
+            st.write(f"**{tr('Product type / application')}:** {item['application_type']}")
+            st.caption(tr("Manufacturer-listed in India; local dealer stock is not checked. Confirm the product composition and availability with a licensed dealer."))
+            links = st.columns(2)
+            links[0].link_button(tr("Manufacturer product page"), item["manufacturer_url"], use_container_width=True)
+            if item["market_listing_url"].strip():
+                links[1].link_button(tr("Market listing"), item["market_listing_url"], use_container_width=True)
+
+
 MUP_USE_COLUMNS = {
     "category", "crop", "target_issue", "active_composition", "source_document", "source_page",
 }
@@ -1413,10 +1481,38 @@ def normalize_issue_phrase(value: str) -> str:
     text = str(value).casefold().replace("&", " and ")
     text = re.sub(r"\([^)]*\)", " ", text)
     text = re.sub(r"\bwhite\s+fly\b", "whitefly", text)
+    text = re.sub(r"\bboll\s+worms?\b", "bollworm", text)
+    text = re.sub(r"\bfall\s+army\s+worm\b", "fall armyworm", text)
+    text = re.sub(r"\bsemi\s+loopers?\b", "semilooper", text)
     text = re.sub(r"\bshoot\s+and\s+fruit\s+borer\b", "fruit shoot borer", text)
     text = re.sub(r"\bfruit\s+and\s+shoot\s+borer\b", "fruit shoot borer", text)
     text = re.sub(r"[^a-z0-9]+", " ", text)
-    return " ".join(text.split())
+    words = []
+    for word in text.split():
+        if len(word) > 4 and word.endswith("ies"):
+            word = f"{word[:-3]}y"
+        elif len(word) > 4 and word.endswith("s") and not word.endswith("ss"):
+            word = word[:-1]
+        words.append(word)
+    return " ".join(words)
+
+
+def issue_terms(value: str) -> list[str]:
+    """Split a manufacturer-listed target into the individual supported pests."""
+    terms = re.split(r"[,;/]|\band\b", str(value), flags=re.I)
+    return [phrase for term in terms if (phrase := normalize_issue_phrase(term))]
+
+
+def contains_issue_term(full_target: str, candidate_term: str) -> bool:
+    """Check a normalized pest name as a whole word phrase within a grouped MUP target."""
+    full_words = normalize_issue_phrase(full_target).split()
+    candidate_words = normalize_issue_phrase(candidate_term).split()
+    if not full_words or not candidate_words or len(candidate_words) > len(full_words):
+        return False
+    return any(
+        full_words[index:index + len(candidate_words)] == candidate_words
+        for index in range(len(full_words) - len(candidate_words) + 1)
+    )
 
 
 def find_mup_use_matches(uses: pd.DataFrame, crop: str, category: str, target_issue: str, other_issue: bool = False) -> pd.DataFrame:
@@ -1454,18 +1550,26 @@ def chemical_composition_signature(value: str) -> tuple[str, tuple[float, ...], 
 
 
 def find_mup_brand_matches(comparisons: pd.DataFrame, crop: str, target_issue: str, composition: str) -> pd.DataFrame:
-    """Show a brand only when crop, pest, strength, and formulation all match the MUP use."""
+    """Show brands only for a label-listed crop, pest, strength, and formulation."""
     if comparisons.empty:
         return comparisons.iloc[0:0].copy()
     target = normalize_issue_phrase(target_issue)
     wanted_signature = chemical_composition_signature(composition)
     if not target or not wanted_signature:
         return comparisons.iloc[0:0].copy()
-    eligible = comparisons[comparisons["crop"].str.strip().str.casefold().eq(crop.strip().casefold())].copy()
+    crop_aliases = {
+        "chickpea": {"chickpea", "bengal gram"},
+        "pigeon pea": {"pigeon pea", "redgram"},
+        "green gram": {"green gram", "greengram"},
+    }
+    requested_crops = crop_aliases.get(crop.strip().casefold(), {crop.strip().casefold()})
+    eligible = comparisons[
+        comparisons["crop"].str.strip().str.casefold().isin(requested_crops)
+    ].copy()
     def brand_matches(row: pd.Series) -> bool:
-        brand_target = normalize_issue_phrase(row["target_issue"])
         brand_signature = chemical_composition_signature(row["active_ingredient"])
-        same_issue = brand_target and (brand_target in target or target in brand_target)
+        brand_terms = issue_terms(row["target_issue"])
+        same_issue = any(contains_issue_term(target_issue, term) for term in brand_terms)
         return bool(same_issue and brand_signature == wanted_signature)
     return eligible[eligible.apply(brand_matches, axis=1)].copy()
 
@@ -1483,6 +1587,17 @@ def render_mup_recommendations(uses: pd.DataFrame, brands: pd.DataFrame, crop: s
     other = []
     for _, item in matches.iterrows():
         brand_matches = find_mup_brand_matches(brands, crop, item["target_issue"], item["active_composition"])
+        if not brand_matches.empty:
+            product_fields = [
+                "brand_name", "company", "active_ingredient", "company_claim_url",
+                "label_rate", "label_water_volume", "label_url",
+            ]
+            consolidated = []
+            for _, product_rows in brand_matches.groupby(product_fields, sort=False, dropna=False):
+                product = product_rows.iloc[0].copy()
+                product["target_issue"] = "; ".join(dict.fromkeys(product_rows["target_issue"].astype(str)))
+                consolidated.append(product)
+            brand_matches = pd.DataFrame(consolidated).reset_index(drop=True)
         (mapped if not brand_matches.empty else other).append((item, brand_matches))
 
     def show_use(item: pd.Series, brand_matches: pd.DataFrame) -> None:
@@ -1496,7 +1611,10 @@ def render_mup_recommendations(uses: pd.DataFrame, brands: pd.DataFrame, crop: s
                 st.markdown(f"**{tr('Verified brand mapping')}**")
                 for _, brand in brand_matches.iterrows():
                     st.markdown(f"**{brand['brand_name']}** · {brand['company']}")
+                    st.write(f"**{tr('Active ingredient')}:** {brand['active_ingredient']}")
+                    st.write(f"**{tr('Company-listed crop and target')}:** {brand['crop']} · {brand['target_issue']}")
                     st.write(f"{tr('Company product claim')}: {brand['company_claim']}")
+                    st.caption(tr("Manufacturer-listed in India; local dealer stock is not checked. Confirm the product composition and availability with a licensed dealer."))
                     if str(brand.get("label_rate", "")).strip():
                         st.write(f"{tr('Registered label rate')}: {brand['label_rate']}")
                         if str(brand.get("label_water_volume", "")).strip():
@@ -1505,6 +1623,11 @@ def render_mup_recommendations(uses: pd.DataFrame, brands: pd.DataFrame, crop: s
                         tr("Company product claim"), brand["company_claim_url"], use_container_width=True,
                         key=f"mup-brand-{crop}-{item['active_composition']}-{brand['brand_name']}",
                     )
+                    if str(brand.get("label_url", "")).strip():
+                        st.link_button(
+                            tr("PPQS label source"), brand["label_url"], use_container_width=True,
+                            key=f"mup-label-{crop}-{item['active_composition']}-{brand['brand_name']}",
+                        )
                 st.caption(tr("Brand information is a company claim, not independent comparative efficacy evidence. Confirm the current pack label before use."))
 
     for item, brand_matches in mapped:
@@ -1516,13 +1639,14 @@ def render_mup_recommendations(uses: pd.DataFrame, brands: pd.DataFrame, crop: s
 
 
 def render_protection_advisor(crops: list[str], default_crop: str, profile: dict) -> None:
-    """Show MUP-backed crop and issue choices, with a description only for Other."""
-    st.header(tr("Plan a safer crop-protection choice"))
-    st.caption(tr("Crop protection choices from the MUP registered-use tables"))
-    st.caption(tr("Choose the crop, pesticide group, and pest or disease from the lists. The description field appears only for Other."))
+    """Show MUP-backed pesticide choices and source-backed fertilizer products."""
+    st.header(tr("Plan a safer crop-protection and fertilizer choice"))
+    st.caption(tr("Source-linked pesticide and fertilizer guidance"))
+    st.caption(tr("Choose a crop and product type. For pesticides, select the listed pest or disease. For fertilizer, select the grade from your soil test or crop plan."))
     catalog, catalog_error = load_protection_catalog()
     guidance = load_advisory_guidance()
     rates = load_fertilizer_rates()
+    fertilizer_products = load_fertilizer_product_catalog()
     mup_uses = load_mup_registered_uses()
     brand_comparisons = load_brand_comparisons()
     if catalog_error:
@@ -1540,6 +1664,9 @@ def render_protection_advisor(crops: list[str], default_crop: str, profile: dict
     product_type = "Pesticide" if selected_type == tr("Pesticide") else "Fertilizer"
 
     selected_category = ""
+    selected_fertilizer_grade = ""
+    target_issue = ""
+    other_issue = False
     if product_type == "Pesticide":
         category_order = ["Insecticide", "Bio-insecticide", "Fungicide", "Bio-fungicide", "Herbicide"]
         available_categories = [category for category in category_order if not mup_uses.empty and mup_uses["category"].eq(category).any()]
@@ -1559,20 +1686,28 @@ def render_protection_advisor(crops: list[str], default_crop: str, profile: dict
         issue_labels = {option: tr(option) for option in issue_options}
         with issue_col:
             issue_choice_label = st.selectbox(tr("Pest or disease"), list(issue_labels.values()), key="advisor_issue_choice")
+        target_issue = next((key for key, label in issue_labels.items() if label == issue_choice_label), issue_choice_label)
+        other_issue = target_issue == "Other (describe)"
+        if other_issue:
+            target_issue = st.text_input(
+                tr("For Other, enter the pest or disease name"),
+                placeholder=tr("Example: fruit borer or powdery mildew"),
+                key="advisor_custom_issue",
+            ).strip()
+        else:
+            st.session_state.pop("advisor_custom_issue", None)
     else:
-        issue_options = ["General nutrient planning", "Other (describe)"]
-        issue_labels = {option: tr(option) for option in issue_options}
-        issue_choice_label = st.selectbox(tr("Pest / disease or nutrient issue"), list(issue_labels.values()), key="advisor_issue_choice")
-    target_issue = next((key for key, label in issue_labels.items() if label == issue_choice_label), issue_choice_label)
-    other_issue = target_issue == "Other (describe)"
-    if other_issue:
-        target_issue = st.text_input(
-            tr("For Other, enter the pest or disease name"),
-            placeholder=tr("Example: fruit borer or powdery mildew"),
-            key="advisor_custom_issue",
-        ).strip()
-    else:
-        st.session_state.pop("advisor_custom_issue", None)
+        target_issue = "General nutrient planning"
+        st.caption(tr("Select a fertilizer grade from your Soil Health Card, soil test, or local crop recommendation. The brand list does not calculate a crop dose."))
+        grade_options = sorted(fertilizer_products.get("grade_label", pd.Series(dtype=str)).drop_duplicates().tolist(), key=str.casefold)
+        grade_prompt = "Choose a fertilizer grade"
+        grade_labels = {grade_prompt: tr(grade_prompt), **{grade: tr(grade) for grade in grade_options}}
+        grade_choice_label = st.selectbox(
+            tr("Fertilizer grade / composition"), list(grade_labels.values()), key="advisor_fertilizer_grade",
+        )
+        selected_fertilizer_grade = next(
+            (key for key, label in grade_labels.items() if label == grade_choice_label and key != grade_prompt), "",
+        )
 
     stage_labels = {}
     season_labels = {}
@@ -1645,6 +1780,10 @@ def render_protection_advisor(crops: list[str], default_crop: str, profile: dict
                     st.info(tr("No crop, state, and season-matched fertilizer rate is in the verified dataset. Use a current soil test and local KVK or State Agricultural University recommendation; no rate has been guessed."))
                     if recommendation is None:
                         st.write(tr("Use a current Soil Health Card or soil-test report to plan balanced nutrients for the crop and growth stage. Ask your local KVK or State Agricultural University for the applicable recommendation; soil texture alone cannot determine a safe fertilizer product or rate."))
+                if selected_fertilizer_grade:
+                    render_fertilizer_product_matches(fertilizer_products, selected_fertilizer_grade)
+                else:
+                    st.info(tr("Choose a fertilizer grade to see branded products with that composition."))
 
     st.caption(tr("This is practical guidance, not a diagnosis. If symptoms are uncertain or spreading, consult your local KVK before treatment."))
     source_col1, source_col2 = st.columns(2)
