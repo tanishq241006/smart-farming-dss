@@ -64,6 +64,12 @@ HINDI = {
     "District": "जिला",
     "Variety": "किस्म",
     "Latest data date": "नवीनतम डेटा की तारीख",
+    "Latest available report date": "नवीनतम उपलब्ध रिपोर्ट की तारीख",
+    "Price source": "भाव का स्रोत",
+    "Mandi API": "मंडी API",
+    "Bundled snapshot": "संग्रहीत रिपोर्ट",
+    "Current mandi reports are unavailable for some selected filters. Rows marked Bundled snapshot use the saved dataset date shown in the table.": "कुछ चुने हुए फ़िल्टर के लिए वर्तमान मंडी रिपोर्ट उपलब्ध नहीं है। संग्रहीत रिपोर्ट के रूप में चिह्नित पंक्तियाँ तालिका में सहेजे गए डेटा की तारीख़ दिखाती हैं।",
+    "The latest published mandi reports are shown where available. Report dates can differ by mandi because arrivals are published on different schedules.": "जहाँ उपलब्ध हैं वहाँ नवीनतम प्रकाशित मंडी रिपोर्ट दिखाई गई हैं। आवक अलग समय पर प्रकाशित होने से मंडियों की रिपोर्ट तारीख़ अलग हो सकती है।",
     "Markets in view": "दिखाई गई मंडियाँ",
     "Average modal price": "औसत मंडी भाव",
     "Records in view": "दिखाई गई प्रविष्टियाँ",
@@ -374,6 +380,7 @@ def display_columns(frame: pd.DataFrame) -> pd.DataFrame:
         "Change (₹/quintal)": "बदलाव (₹/क्विंटल)", "Change (%)": "बदलाव (%)",
         "Matched variety/grade rows": "मिलान की गई किस्म/ग्रेड प्रविष्टियाँ",
         "Variety": "किस्म", "Grade": "ग्रेड", "Market records": "मंडी रिकॉर्ड",
+        "Data date": "डेटा की तारीख", "Price source": "भाव का स्रोत",
     }
     return frame.rename(columns=hindi_columns)
 
@@ -1048,6 +1055,57 @@ def render_live_price_feed(commodity: str, commodity_options: list[str], profile
         )
     except (HTTPError, URLError, TimeoutError, json.JSONDecodeError, ValueError) as exc:
         st.warning(tr("The selected mandi price service is temporarily unavailable: {error}").format(error=exc))
+
+
+def get_current_dashboard_prices(commodity: str, selected_states: list[str], selected_districts: list[str],
+                                 selected_varieties: list[str] | None, historical: pd.DataFrame) -> pd.DataFrame:
+    """Use each mandi's latest API report, with clearly marked archived fallback rows."""
+    api_states: set[str] = set()
+    try:
+        api_states = set(get_mandi_api_states())
+    except (HTTPError, URLError, TimeoutError, json.JSONDecodeError, ValueError):
+        pass
+
+    snapshots = []
+    for state in selected_states:
+        current = pd.DataFrame()
+        if state in api_states:
+            try:
+                current, _ = get_mandi_api_prices(commodity, state)
+            except (HTTPError, URLError, TimeoutError, json.JSONDecodeError, ValueError):
+                current = pd.DataFrame()
+        if not current.empty:
+            current = current[current["State"].astype(str).str.strip().eq(state)]
+            if selected_districts:
+                district_names = {str(name).strip() for name in selected_districts}
+                current = current[current["District"].astype(str).str.strip().isin(district_names)]
+            else:
+                current = current.iloc[0:0]
+            if selected_varieties is not None:
+                if "Variety" in current:
+                    current = current[current["Variety"].astype(str).isin(selected_varieties)]
+                else:
+                    current = current.iloc[0:0]
+            if not current.empty:
+                keys = ["State", "District", "Market"]
+                keys.extend(name for name in ("Variety", "Grade") if name in current.columns)
+                latest_dates = current.groupby(keys, dropna=False)["Arrival Date"].transform("max")
+                current = current[current["Arrival Date"].eq(latest_dates)].copy()
+                current = current.rename(columns={"Arrival Date": "Arrival_Date"})
+                current["Price source"] = "Mandi API"
+                snapshots.append(current)
+                continue
+
+        archived = historical[historical["State"].astype(str).str.strip().eq(state)].copy()
+        if not archived.empty:
+            archive_date = archived["Arrival_Date"].max()
+            archived = archived[archived["Arrival_Date"].eq(archive_date)].copy()
+            archived["Price source"] = "Bundled snapshot"
+            snapshots.append(archived)
+
+    if snapshots:
+        return pd.concat(snapshots, ignore_index=True, sort=False)
+    return historical.iloc[0:0].assign(**{"Price source": pd.Series(dtype=str)})
 
 
 def build_daily_price_changes(current: pd.DataFrame, previous: pd.DataFrame) -> tuple[pd.DataFrame, pd.Timestamp | None]:
@@ -1884,15 +1942,21 @@ def render_dashboard() -> None:
         render_protection_advisor(commodity_options, selected_commodity, profile)
         return
 
-    latest_date = df["Arrival_Date"].max()
-    snapshot = filtered[filtered["Arrival_Date"] == latest_date]
+    snapshot = get_current_dashboard_prices(
+        selected_commodity, selected_states, selected_districts, selected_varieties, filtered,
+    )
+    latest_date = snapshot["Arrival_Date"].max() if not snapshot.empty else pd.NaT
     market_count = snapshot["Market"].nunique()
 
     col1, col2, col3, col4 = st.columns(4)
-    col1.metric(tr("Latest data date"), latest_date.strftime("%d %b %Y"))
+    col1.metric(tr("Latest available report date"), latest_date.strftime("%d %b %Y") if pd.notna(latest_date) else "—")
     col2.metric(tr("Markets in view"), f"{market_count:,}")
     col3.metric(tr("Average modal price"), f"₹{snapshot['Modal Price'].mean():,.0f}" if not snapshot.empty else "—")
     col4.metric(tr("Records in view"), f"{len(snapshot):,}")
+    if not snapshot.empty and snapshot["Price source"].eq("Bundled snapshot").any():
+        st.warning(tr("Current mandi reports are unavailable for some selected filters. Rows marked Bundled snapshot use the saved dataset date shown in the table."))
+    elif not snapshot.empty:
+        st.caption(tr("The latest published mandi reports are shown where available. Report dates can differ by mandi because arrivals are published on different schedules."))
 
     st.subheader(tr("Market comparison: {crop}").format(crop=selected_commodity))
     if snapshot.empty:
@@ -1900,7 +1964,11 @@ def render_dashboard() -> None:
     else:
         price_fields = {name: (name, "mean") for name in ("Min Price", "Max Price") if name in snapshot}
         price_fields["Modal Price"] = ("Modal Price", "mean")
+        price_fields["Data date"] = ("Arrival_Date", "max")
+        price_fields["Price source"] = ("Price source", "first")
         compare = snapshot.groupby(["State", "District", "Market"], as_index=False).agg(**price_fields)
+        compare["Data date"] = pd.to_datetime(compare["Data date"]).dt.strftime("%d %b %Y")
+        compare["Price source"] = compare["Price source"].map(tr)
         compare["Reported price (₹/quintal)"] = compare["Modal Price"].round(0)
         compare["Weather-adjusted guide (₹/quintal)"] = compare["Reported price (₹/quintal)"]
         home_weather = (compare["State"].eq(profile["state"]) & compare["District"].eq(profile["district"]))
@@ -1918,7 +1986,7 @@ def render_dashboard() -> None:
             rec_col1, rec_col2, rec_col3 = st.columns([2, 1, 1])
             rec_col1.markdown(f"**{recommendation['Market']}**  \n{recommendation['District']}, {recommendation['State']}")
             rec_col2.metric(tr("Weather-adjusted guide"), f"₹{recommendation[rank_price]:,.0f}/क्विंटल" if st.session_state.get("ui_language") == "हिन्दी" else f"₹{recommendation[rank_price]:,.0f}/quintal")
-            rec_col3.metric(tr("Data date"), latest_date.strftime("%d %b %Y"))
+            rec_col3.metric(tr("Data date"), recommendation["Data date"])
             if not home_markets.empty:
                 caption = tr("Based on a reported mandi price of ₹{price:,.0f}/quintal. Weather signal: {reason}. This is a planning guide, not a market quote.")
                 st.caption(caption.format(price=recommendation["Reported price (₹/quintal)"], reason=weather_reason))
@@ -1947,7 +2015,7 @@ def render_dashboard() -> None:
             previous_data = load_data(None, str(PRIOR_DAY_DATA))
         except (OSError, pd.errors.ParserError, ValueError):
             previous_data = None
-    if previous_data is not None:
+    if previous_data is not None and not snapshot.empty and not snapshot["Price source"].eq("Mandi API").any():
         prior_filtered = previous_data[previous_data["Commodity"] == selected_commodity]
         prior_filtered = prior_filtered[prior_filtered["State"].isin(selected_states)]
         prior_filtered = prior_filtered[prior_filtered["District"].isin(selected_districts)]
