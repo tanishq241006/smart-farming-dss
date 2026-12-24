@@ -1,0 +1,446 @@
+﻿pest_name,crop,category,target_issue
+red spider,Rose,Insecticide,Red spider mites Tetranychus urticae
+red spider,Apple,Insecticide,European Red Mite and Spotted Red Spider Mite
+red spider,Tomato,Insecticide,Red spider mites and Leaf Miner
+bollworm,Cotton,Insecticide,Jassids Bollworms
+stem borer,Safflower,Insecticide,Aphids Yellow stem borer
+stem borer,Rice,Insecticide,"Yellow stem borer, Leaf folder, Plant hoppers, Green leaf hopper"
+brown plant hopper,Rice,Insecticide,"Stem borer, Leaf folder, Brown plant hopper"
+stem borer,Rice,Insecticide,"Stem borer, Leaf folder, Brown plant hopper"
+whitefly,Cotton,Insecticide,"Aphids, Jassids Whiteflies"
+brown plant hopper,Rice,Insecticide,Brown plant hopper
+whitefly,Cotton,Insecticide,"Jassid, aphids , thrips, whiteflies, Pectinophora gossypiella Helicoverpa armigera Earias vitella"
+whitefly,Soybean,Insecticide,"Whitefly, girdle beetle, semi looper and tobacco caterpillar"
+red spider,Tea,Insecticide,Red Spider Mite
+whitefly,Brinjal,Insecticide,"Whitefly, Jassids"
+whitefly,Cotton,Insecticide,"Whitefly, Jassids"
+whitefly,Cucumber,Insecticide,Whitefly
+bollworm,Cotton,Insecticide,Bollworm
+Pod borer,Chickpea,Insecticide,or Pod borer
+brown plant hopper,Rice,Insecticide,"Brown Plant Hopper, White Backed Plant Hopper"
+white backed plant hopper,Rice,Insecticide,"Brown Plant Hopper, White Backed Plant Hopper"
+red spider,Tea,Insecticide,"Red spider mite, Tea Mosquito bug"
+stem borer,Rice,Insecticide,"Stem borer, Leaf folder"
+bollworm,Cotton,Insecticide,"Bollworms, Whitefly"
+whitefly,Cotton,Insecticide,"Bollworms, Whitefly"
+stem borer,Rice,Insecticide,"Stem borer, Leaf folder, Green leaf hopper"
+whitefly,Cotton,Insecticide,"Whitefly Aphids, Jassids, Thrips Yellow Mite"
+Yellow Mite,Cotton,Insecticide,"Whitefly Aphids, Jassids, Thrips Yellow Mite"
+brown plant hopper,Rice,Insecticide,"Brown plant hopper, Green leaf hopper, White Back Plant Hopper"
+whitefly,Cotton,Insecticide,"Jassids, Whitefly"
+stem borer,Jowar,Insecticide,Shoot fly Stem borer
+Pod borer,Groundnut,Insecticide,Pod borer White grub
+whitefly,Tomato,Insecticide,Whitefly fly
+brown plant hopper,Maize,Insecticide,"Stem borer, Shoot fly, Thrips Brown plant hopper Gall midge"
+stem borer,Maize,Insecticide,"Stem borer, Shoot fly, Thrips Brown plant hopper Gall midge"
+stem borer,Rice,Insecticide,"Stem borer, Green leaf hopper, Hispa Nematodes"
+brown plant hopper,Rice,Insecticide,"Green leaf hopper, White Back Plant Hopper, Brown plant hopper, Gall midge, Stem borer, leaf folder"
+stem borer,Rice,Insecticide,"Green leaf hopper, White Back Plant Hopper, Brown plant hopper, Gall midge, Stem borer, leaf folder"
+stem borer,Rice,Insecticide,"Yellow stem borer, Leaf folder"
+bollworm,Cotton,Insecticide,"American bollworm, Spotted bollworm, Tobacco caterpillar"
+Pod borer,Pigeon pea,Insecticide,Gram Pod borer and Pod Fly
+Pod borer,Chickpea,Insecticide,Pod borers
+Pod borer,Black gram,Insecticide,Pod borers
+stem borer,Okra,Insecticide,Fruit Borer Spotted stem borer ( Chilo
+army worm,Maize,Insecticide,"partellus ), Pink stem borer Sesamia inferens , Fall army worm ( Spodoptera frugiperda"
+stem borer,Maize,Insecticide,"partellus ), Pink stem borer Sesamia inferens , Fall army worm ( Spodoptera frugiperda"
+Pod borer,Green gram,Insecticide,"Pod borers ( Helicoverpa armigera , Spodoptera litura and Maruca testulatis"
+stem borer,Rice,Insecticide,"Yellow stem borer ( Scirpophaga incertulas ), Leaf folder ( Cnaphalocrosis"
+fall armyworm,Maize,Insecticide,"Fall armyworm ( Spodoptera frugipeda ), stem borer ( Chilo partellus ) and pink stem borer Sesamia inferns"
+stem borer,Maize,Insecticide,"Fall armyworm ( Spodoptera frugipeda ), stem borer ( Chilo partellus ) and pink stem borer Sesamia inferns"
+stem borer,Rice,Insecticide,"Yellow stem borer ( Scirpophaga incertulas ), Leaf folder Cnaphalocrosis medinalis"
+stem borer,Rice,Insecticide,"Yellow Stem borer ( Scirpophaga incertulas ), rice leaf folder Cnaphalocrosis medinalis"
+Pod borer,Pigeon pea,Insecticide,Pod borer ( Helicoverpa armigera ) Spotted pod borer ( Maruca spp .) Pod fly ( Melanagromyza obtusa
+Pod borer,Chickpea,Insecticide,Pod borer ( Helicoverpa armigera ) Tobacco caterpillar ( Spodoptera spp
+Pod borer,Chickpea,Insecticide,Pod borer ( Helicoverpa armigera
+bollworm,Cotton,Insecticide,"American bollworm, Tobacco leaf eating caterpillar"
+stem borer,Rice,Insecticide,Yellow stem borer (Scirpophaga incertulas)
+stem borer,Rice,Insecticide,Stem Borer
+stem borer,Rice,Insecticide,"Hispa Leaf folder Gall midge, Stem borer, Whorl"
+Pod borer,Beans,Insecticide,"maggot Pod borer, Black bug"
+bollworm,Cotton,Insecticide,"Aphid, Bollworm, Whitefly Cut worm"
+whitefly,Cotton,Insecticide,"Aphid, Bollworm, Whitefly Cut worm"
+brown plant hopper,Rice,Insecticide,"Stem borer, Green leaf hopper, Brown plant hopper, Leaf folder, Gall midge"
+stem borer,Rice,Insecticide,"Stem borer, Green leaf hopper, Brown plant hopper, Leaf folder, Gall midge"
+Pod borer,Chickpea,Insecticide,Grass hopper Pod borer Helicoverpa armigera
+stem borer,Rice,Insecticide,"Leaf folder, Stem borer"
+whitefly,Cotton,Insecticide,Jassids Whitefly
+whitefly,Cotton,Insecticide,"Jassids, Aphids, Thrips, Whitefly"
+flea beetle,Grapes,Insecticide,"Thrips ( Scirtothrips dorsalis), Flea beetle Scelodonta strigicollis) Thrips ( Scirtothrips dorsalis)"
+whitefly,Pomegranate,Insecticide,"Pomegranate butterfly Deudorix ossypi s Whitefly ( Siphoninus phillyreae), Aphids Aphis punicae"
+whitefly,Tomato,Insecticide,"Leaf miner Liriomyza trifolii Aphids ( Aphis ossypi ), Thrips Thrips tabaci Whitefly Bemesia tabaci ), Fruit borer Helicoverpa armigera Leaf miner ( Liriomyza trifolii"
+army worm,Maize,Insecticide,Fall Army Worm Stem Borer Cut Worm
+stem borer,Maize,Insecticide,Fall Army Worm Stem Borer Cut Worm
+Pod borer,Chickpea,Insecticide,Pod borer (Helicoverpa armigera)
+fall armyworm,Maize,Insecticide,Fall armyworm ( Spodoptera frugiperda
+stem borer,Rice,Insecticide,Stem borer and Leaf Folder
+red spider,Tea,Insecticide,Red spider mite
+bollworm,Cotton,Insecticide,"Spotted bollworm, American bollworm, Pink bollworm"
+bollworm,Cotton,Insecticide,"Bollworms Jassids, Thrips"
+bollworm,Cotton,Insecticide,Bollworms
+bollworm,Cotton,Insecticide,Bollworms Sucking insects
+bollworm,Cotton,Insecticide,Bollworm Sucking Insects
+whitefly,Cotton,Insecticide,"Whiteflies, Aphids, Thrips, Jassids"
+whitefly,Potato,Insecticide,"Whiteflies, Leaf hoppers, Mites"
+whitefly,Soybean,Insecticide,"Whiteflies, mites"
+whitefly,Brinjal,Insecticide,Whitefly
+bollworm,Cotton,Insecticide,Tobacco Caterpillar Bollworms
+stem borer,Maize,Insecticide,Stem borer Shoot fly
+whitefly,Cotton,Insecticide,"Whitefly, Jassids, Aphids Thrips"
+whitefly,Cotton,Insecticide,"Aphids, Whitefly, Leaf Hopper"
+whitefly,Brinjal,Insecticide,"Jassids, Aphids and Whitefly"
+brown plant hopper,Rice,Insecticide,"Brown Plant Hopper, White Backed Plant Hopper and Green leaf Hopper"
+white backed plant hopper,Rice,Insecticide,"Brown Plant Hopper, White Backed Plant Hopper and Green leaf Hopper"
+Pod borer,Pigeon pea,Insecticide,Pod borer
+Pod borer,Chickpea,Insecticide,Pod borer
+Pod borer,Pea,Insecticide,Pod borer
+red spider,Tea,Insecticide,"Red spider mites, Purple mites, Yellow mite, Thrips, Scale"
+Yellow Mite,Tea,Insecticide,"Red spider mites, Purple mites, Yellow mite, Thrips, Scale"
+whitefly,Cotton,Insecticide,Whitefly
+bollworm,Chilli,Insecticide,Bollworms Mites & thrips
+brown plant hopper,Rice,Insecticide,"Brown plant hopper, Green leaf hopper, Stem borer, Leaf folder, Gall midge, Whorl maggot, White backed plant"
+stem borer,Rice,Insecticide,"Brown plant hopper, Green leaf hopper, Stem borer, Leaf folder, Gall midge, Whorl maggot, White backed plant"
+red spider,Brinjal,Insecticide,Red spider mite
+red spider,Apple,Insecticide,European Red Spider Mite
+red spider,Tea,Insecticide,"Red spider mite, Pink Mite, Purple mite"
+Yellow Mite,Chilli,Insecticide,Scarlet mite Yellow mite
+red spider,Apple,Insecticide,"Red spider mite, Two spotted mite"
+red spider,Okra,Insecticide,Red spider mite
+red spider,Tea,Insecticide,Red spider Mite ( Oligonychus coffeae
+Yellow Mite,Chilli,Insecticide,Yellow Mite Polyphagotarsonemus latus
+red spider,Okra,Insecticide,Red Spider Mite (Tetranychus urticae)
+brown plant hopper,Rice,Insecticide,"Brown Plant Hopper (Nilaparvata lugens), White Backed Plant Hopper (Sogatella"
+white backed plant hopper,Rice,Insecticide,"Brown Plant Hopper (Nilaparvata lugens), White Backed Plant Hopper (Sogatella"
+brown plant hopper,Rice,Insecticide,"Brown plant hopper, Green leaf hopper"
+whitefly,Chilli,Insecticide,"White fly Thrips, Whitefly, Mites"
+whitefly,Brinjal,Insecticide,"Whitefly, Shoot and Fruit borer, Mites"
+whitefly,Okra,Insecticide,"Whitefly, Shoot and Fruit borer, Mites"
+Yellow Mite,Chilli,Insecticide,Yellow mite
+red spider,Tea,Insecticide,"Red spider mite, Pink mite, Purple mite"
+stem borer,Rice,Insecticide,Stem borer ( Scirpophaga incertulas ) and leaf folder Cnaphalocrocis medinalis
+bollworm,Cotton,Insecticide,"Spotted Bollworm, Pink Bollworm"
+stem borer,Rice,Insecticide,Yellow stem borer ( Scirpophaga incertulas
+brown plant hopper,Rice,Insecticide,"Stem borer, Brown plant hopper, Green leaf hopper, Rice leaf hopper, Rice Gall midge, Whorl"
+rice gall midge,Rice,Insecticide,"Stem borer, Brown plant hopper, Green leaf hopper, Rice leaf hopper, Rice Gall midge, Whorl"
+stem borer,Rice,Insecticide,"Stem borer, Brown plant hopper, Green leaf hopper, Rice leaf hopper, Rice Gall midge, Whorl"
+white backed plant hopper,Cabbage,Insecticide,"maggot, White backed plant hopper Diamond back moth"
+brown plant hopper,Rice,Insecticide,"Stem Borer, Leaf Folder , Brown Plant Hopper"
+stem borer,Rice,Insecticide,"Stem Borer, Leaf Folder , Brown Plant Hopper"
+brown plant hopper,Rice,Insecticide,"Stem borer, Brown plant hopper, Green leaf hopper Rice leaf hopper, Rice gall midge, Whorl maggot, White backed plant hopper"
+rice gall midge,Rice,Insecticide,"Stem borer, Brown plant hopper, Green leaf hopper Rice leaf hopper, Rice gall midge, Whorl maggot, White backed plant hopper"
+stem borer,Rice,Insecticide,"Stem borer, Brown plant hopper, Green leaf hopper Rice leaf hopper, Rice gall midge, Whorl maggot, White backed plant hopper"
+white backed plant hopper,Rice,Insecticide,"Stem borer, Brown plant hopper, Green leaf hopper Rice leaf hopper, Rice gall midge, Whorl maggot, White backed plant hopper"
+stem borer,Rice,Insecticide,Stem borer Leaf folder
+brown plant hopper,Rice,Insecticide,"Brown plant hopper, White backed plant hopper, Green"
+white backed plant hopper,Rice,Insecticide,"Brown plant hopper, White backed plant hopper, Green"
+whitefly,Cotton,Insecticide,"leaf hopper Aphids, Jassids, Thrips Whiteflies"
+bollworm,Cotton,Insecticide,bollworm)
+Pod borer,Chickpea,Insecticide,Pod Borer ( Helicoverpa armigera Spodoptera spp.)
+stem borer,Rice,Insecticide,Stem borer
+red spider,Tea,Insecticide,"Pink mite, Purple mite Red spider mite"
+whitefly,Okra,Insecticide,"Jassids, Whitefly"
+brown plant hopper,Rice,Insecticide,"Stem Borer, Brown Plant Hopper"
+stem borer,Rice,Insecticide,"Stem Borer, Brown Plant Hopper"
+brown plant hopper,Rice,Insecticide,Brown Plant Hopper ( Nilparvata lugens
+bollworm,Cotton,Insecticide,"Aphids, Jassids, Red cotton bug Bollworm"
+Pod borer,Pigeon pea,Insecticide,"Spotted pod Borer, Pod Borer"
+bollworm,Cotton,Insecticide,Pink Bollworm
+red spider,Tea,Insecticide,Scarlet mite Brevipalpus phoenicis Red spider mite Oligonychus cofeeaea
+Yellow Mite,Chilli,Insecticide,Yellow mites Polyphagotarsonemus latus
+red spider,Grapes,Insecticide,Red spider mite
+red spider,Rose,Insecticide,Red spider mite
+whitefly,Cotton,Insecticide,"Aphids, Whitefly, Jassids, Thrips"
+whitefly,Sunflower,Insecticide,"Jassid, Whitefly"
+whitefly,Black gram,Insecticide,"Aphids, Jassids, Whitefly"
+brown plant hopper,Rice,Insecticide,"Brown plant hopper, White backed plant hopper"
+white backed plant hopper,Rice,Insecticide,"Brown plant hopper, White backed plant hopper"
+whitefly,Cotton,Insecticide,"Aphid, Whitefly, Jassid, Thrips"
+whitefly,Sunflower,Insecticide,"Whitefly, Jassid, Thrips"
+whitefly,Tomato,Insecticide,Whitefly
+flea beetle,Grapes,Insecticide,Flea beetle
+Pod borer,Pea,Insecticide,Pod borer complex Yellow Stem Borer
+stem borer,Pea,Insecticide,Pod borer complex Yellow Stem Borer
+Pod borer,Chickpea,Insecticide,Pod Borer ( H. armigera
+bollworm,Cotton,Insecticide,Bollworms Helicoverpa armigera
+Pod borer,Pea,Insecticide,Pod borer complex Helicoverpa armigera Pod fly
+Pod borer,Soybean,Insecticide,"Spodoptera litura Pod borer Heliothis armigera Green Semilooper Chrysodexis acuta ), stem"
+Pod borer,Chickpea,Insecticide,fly Melanogromyza spp Pod borer (Helicoverpa armigera
+red spider,Brinjal,Insecticide,Jassids and Red Spider mite Shoot and Fruit Borer
+Yellow Mite,Chilli,Insecticide,Yellow Mites Thrips and Fruit borer
+stem borer,Rice,Insecticide,Leaf Folder Stem Borer
+fall armyworm,Maize,Insecticide,"Fall Armyworm, Stem Borer"
+stem borer,Maize,Insecticide,"Fall Armyworm, Stem Borer"
+flea beetle,Grapes,Insecticide,Thrips Flea beetle
+Pod borer,Chilli,Insecticide,"Thrips, Pod borer"
+bollworm,Cotton,Insecticide,"Bollworms, Jassids, Thrips"
+stem borer,Rice,Insecticide,"Leaf folder, Stem borer, Green leaf hopper, Gall midge, Hispa, Thrips"
+stem borer,Rice,Insecticide,"Leaf folder, Stem borer, Green leaf hopper, Gall Midge, Rice igut, Thrips"
+stem borer,Rice,Insecticide,Yellow stem borer Scirpophaga incertulas Leaf folder ( Cnaphalocrocis medinalis ) Brown planthopper ( Nilaparvata
+Pod borer,Pea,Insecticide,"Pod borer, Pod fly"
+bollworm,Cotton,Insecticide,American bollworm
+Pod borer,Sugarcane,Insecticide,Pod borer Helicoverpa armigera Early shoot borer Chilo infuscatellus
+whitefly,Cotton,Insecticide,"Aphids, Jassids, Thrips, Whiteflies"
+whitefly,Cotton,Insecticide,Jassids and Whiteflies
+brown plant hopper,Rice,Insecticide,Brown Plant hoppers & White backed plant hoppers
+white backed plant hopper,Rice,Insecticide,Brown Plant hoppers & White backed plant hoppers
+bollworm,Cotton,Insecticide,American Bollworm
+Leaf beetle,Okra,Insecticide,"Leaf hopper White fly Jassid, Leaf beetle"
+red spider,Jowar,Insecticide,"Red spider mite, Pink mite, Purple mite, Scarlet mite"
+red spider,Jute,Insecticide,Red spider mite
+stem borer,Rice,Insecticide,Yellow stem borer & Leaf folder
+bollworm,Cotton,Insecticide,"Jassid, Aphids, Whitefly & Bollworms"
+whitefly,Cotton,Insecticide,"Jassid, Aphids, Whitefly & Bollworms"
+bollworm,Cotton,Insecticide,"Bollworm Jassids, Aphids, Thrips"
+whitefly,Soybean,Insecticide,Whiteflies Semi looper & Girdle beetle
+red spider,Tea,Insecticide,"Red spider mite, Pink mite, Purple mite, Scarlet mite"
+whitefly,Chilli,Insecticide,"Whitefly, Aphids"
+whitefly,Cotton,Insecticide,Whitefly ( Bemisia tabaci Jassid ( Amrasca biguttula and thrips ( Thrips tabaci
+red spider,Brinjal,Insecticide,Red Spider Mite
+fall armyworm,Maize,Insecticide,Fall armyworm
+brown plant hopper,Rice,Insecticide,"Brown plant hopper, Leaf folder, Stem borer, Hispa"
+stem borer,Rice,Insecticide,"Brown plant hopper, Leaf folder, Stem borer, Hispa"
+stem borer,Rice,Insecticide,"Gall midge, Stem borer"
+brown plant hopper,Rice,Insecticide,Brown plant hopper Hispa/blue beetle Leaf folder
+stem borer,Wheat,Insecticide,"Stem borer Aphid Ear head Caterpillar, Mite"
+Pod borer,Chickpea,Insecticide,"Pod borer, Pod fly"
+bollworm,Cotton,Insecticide,"Aphid, Jassids, Thrips Bollworms"
+army worm,Maize,Insecticide,Fall Army Worm Spodoptera frugiperda
+Pod borer,Chickpea,Insecticide,dorsalis Pod borer
+red spider,Apple,Insecticide,European Red Mite Red spider mite
+Yellow Mite,Chilli,Insecticide,Chilli Yellow Mite
+whitefly,Tomato,Insecticide,Whiteflies Mites
+whitefly,Okra,Insecticide,"Aphid, Whitefly, Mites"
+whitefly,Cotton,Insecticide,"Aphids, Whiteflies and Thrips"
+white backed plant hopper,Rice,Insecticide,Hopper Nilaparvatha Lugens White backed plant hopper Sogatella
+red spider,Tea,Insecticide,Red Spider Mites
+red spider,Tomato,Insecticide,Red Spider Mites
+stem borer,Rice,Insecticide,Yellow stem borer Scripophaga iguttula Leaf folder ( Cnaphalocrocis medinalis
+stem borer,Rice,Insecticide,Stem borer and leaf folder
+stem borer,Maize,Insecticide,Stem borer
+whitefly,Cotton,Insecticide,"Aphid, Thrips, Jassid Whitefly"
+Pod borer,Chickpea,Insecticide,Pod borer ( Maruca spp.) & Helicoverpa spp.)
+Pod borer,Pea,Insecticide,Pod Borer
+brown plant hopper,Rice,Insecticide,"Yellow stem borer , Leaf folder, Brown plant hopper"
+stem borer,Rice,Insecticide,"Yellow stem borer , Leaf folder, Brown plant hopper"
+whitefly,Cotton,Insecticide,"Aphid, whiteflies, Jassids"
+whitefly,Cotton,Insecticide,"Aphids, Jassids, Whitefly & Thrips"
+whitefly,Groundnut,Insecticide,Whitefly
+whitefly,Cotton,Insecticide,"WS Aphid, Thrips, Whitefly, Jassids"
+brown plant hopper,Rice,Insecticide,"Green leaf hopper, Brown plant hopper"
+brown plant hopper,Rice,Insecticide,"Stem borer, Gall midge, Leaf folder, White backed plant hopper, Brown plant hopper"
+stem borer,Rice,Insecticide,"Stem borer, Gall midge, Leaf folder, White backed plant hopper, Brown plant hopper"
+white backed plant hopper,Rice,Insecticide,"Stem borer, Gall midge, Leaf folder, White backed plant hopper, Brown plant hopper"
+whitefly,Okra,Insecticide,"Whitefly Jassid, Aphid, Whitefly"
+whitefly,Tomato,Insecticide,Whitefly (Apply first spray during initial appearance of pest and repeat 2
+whitefly,Brinjal,Insecticide,interval depending on the level of pest intensity) Whitefly (Apply first spray during initial appearance of pest and repeat 2
+whitefly,Okra,Insecticide,"Aphids, Jassids, Thrips, Whitefly"
+whitefly,Cotton,Insecticide,"Aphids, Jassid s, Thrips, Whitefly"
+brown plant hopper,Rice,Insecticide,Brown plant hopper & White backed plant hopper
+white backed plant hopper,Rice,Insecticide,Brown plant hopper & White backed plant hopper
+brown plant hopper,Rice,Insecticide,"Brown Plant Hopper Nilaparvata lugens ), White Backed Plant Hopper ( Sogatella furcifera % Powder"
+white backed plant hopper,Rice,Insecticide,"Brown Plant Hopper Nilaparvata lugens ), White Backed Plant Hopper ( Sogatella furcifera % Powder"
+bollworm,Cotton,Insecticide,"Leaf hopper, Thrips, Bollworms"
+fall armyworm,Maize,Insecticide,fly. Stem borer (Chilo partellus) Fall armyworm
+stem borer,Maize,Insecticide,fly. Stem borer (Chilo partellus) Fall armyworm
+bollworm,Cotton,Insecticide,"American bollworm, Sucking pest"
+whitefly,Cotton,Insecticide,"Aphid, Jassids, Thrips, Whitefly"
+bollworm,Rice,Insecticide,"Bollworms Brown Plant Hopper, Green Leaf Hopper"
+brown plant hopper,Rice,Insecticide,"Bollworms Brown Plant Hopper, Green Leaf Hopper"
+whitefly,Chilli,Insecticide,"Black bug, Pyrilla Jassids ( Amrasca biguttula biguttula ), Aphid Aphis gossypii Whitefly"
+fall armyworm,Maize,Insecticide,"soccatta ), Fall armyworm (Spodoptera frugiperda) Stem borer (Chilo partellus) and Aphid"
+stem borer,Maize,Insecticide,"soccatta ), Fall armyworm (Spodoptera frugiperda) Stem borer (Chilo partellus) and Aphid"
+brown plant hopper,Rice,Insecticide,"Stem Borer, Brown plant hopper & White"
+stem borer,Rice,Insecticide,"Stem Borer, Brown plant hopper & White"
+brown plant hopper,Rice,Insecticide,"Stem borer, Brown plant hopper"
+stem borer,Rice,Insecticide,"Stem borer, Brown plant hopper"
+bollworm,Cotton,Insecticide,"Aphids, Jassids, Thrips, Bollworms"
+brown plant hopper,Rice,Insecticide,"Yellow stem borer, leaf folder, brown plant hopper"
+stem borer,Rice,Insecticide,"Yellow stem borer, leaf folder, brown plant hopper"
+brown plant hopper,Rice,Insecticide,"Brown Plant Hopper, White Backed Plant Hopper and Green Leaf Hopper"
+white backed plant hopper,Rice,Insecticide,"Brown Plant Hopper, White Backed Plant Hopper and Green Leaf Hopper"
+brown plant hopper,Rice,Insecticide,"Brown Plant Hopper, White Backed Plant Hopper and leaf folder"
+white backed plant hopper,Rice,Insecticide,"Brown Plant Hopper, White Backed Plant Hopper and leaf folder"
+whitefly,Cotton,Insecticide,"Grey weevil, mealy bug, jassids, whitefly, aphids and thrips"
+bollworm,Cotton,Insecticide,"Jassids, Aphids, Thrips White fly, American Bollworm, Pink Bollworm, Spotted Bollworm"
+brown plant hopper,Rice,Insecticide,"Stem borer, Leaf folder, Hispa, Brown plant hopper, Green leaf hopper"
+stem borer,Rice,Insecticide,"Stem borer, Leaf folder, Hispa, Brown plant hopper, Green leaf hopper"
+stem borer,Rice,Insecticide,"Stem Borer, Leaf folder, Brown plant"
+Yellow Mite,Chilli,Insecticide,"Thrips, Yellow mites Aphids"
+brown plant hopper,Rice,Insecticide,Brown plant hopper Nilparvata lugens)
+stem borer,Rice,Insecticide,Yellow stem borer Leaf folder and Whorl maggot
+brown plant hopper,Rice,Insecticide,"Yellow stem borer, Brown plant hopper, Leaf folder, Green leaf"
+stem borer,Rice,Insecticide,"Yellow stem borer, Brown plant hopper, Leaf folder, Green leaf"
+stem borer,Rice,Insecticide,w/w Emamectin benzoate Yellow stem borer Scirpophaga incertulas
+stem borer,Rice,Insecticide,"Rice stem borer Scirpophaga incertulas ), Leaf folder"
+fall armyworm,Maize,Insecticide,"Scirtothrips dorsalis Stem borer Chilo partellus ), Fall armyworm"
+stem borer,Maize,Insecticide,"Scirtothrips dorsalis Stem borer Chilo partellus ), Fall armyworm"
+stem borer,Rice,Insecticide,Stem borer Scirpophaga incertulas ) and Leaf folder Cnaphalocrocis medinalis
+stem borer,Rice,Insecticide,Stem Borer Scirpophaga incertulas ) and Leaf Folder Cnaphalocrocis medinalis
+bollworm,Cotton,Insecticide,"Aphis gosypii American bollworm Helicoverpa armigera ), Pink bollworm"
+stem borer,Rice,Insecticide,"Stem Borer Scirpophaga incertulas ), Leaf Folder Cnaphalocrocis"
+whitefly,Tomato,Insecticide,Whitefly & Fruit borer
+stem borer,Rice,Insecticide,Yellow stem borer Lambda cyhalothrin
+bollworm,Cotton,Insecticide,Bollworms complex
+stem borer,Rice,Insecticide,"Stem borer, Leaf folder Green leaf hopper"
+Pod borer,Groundnut,Insecticide,"Leaf miner, Leaf feeder, Thrips Pod Borers"
+army worm,Maize,Insecticide,Fall Army worm and Stem borer
+stem borer,Maize,Insecticide,Fall Army worm and Stem borer
+flea beetle,Grapes,Insecticide,Flea beetle and Thrips
+Pod borer,Chickpea,Insecticide,Pod borer Helicoverpa armigera
+stem borer,Rice,Insecticide,Yellow Stem Borer and Sheath Blight
+stem borer,Rice,Insecticide,"Thiamethoxam Stem borer, Leaf folder, Brown plant"
+bollworm,Cotton,Insecticide,"Aphid, Jassids, Thrips,Whitefly, Spodoptera litura Spotted bollworm, Pink bollworm"
+whitefly,Cotton,Insecticide,"Aphid, Jassids, Thrips,Whitefly, Spodoptera litura Spotted bollworm, Pink bollworm"
+bollworm,Rice,Insecticide,"American bollworm Stem borer, Leaf folder"
+stem borer,Rice,Insecticide,"American bollworm Stem borer, Leaf folder"
+whitefly,Brinjal,Insecticide,"Whitefly, Jassid, Thrips and Aphids"
+whitefly,Cotton,Insecticide,"Whitefly, Jassid, Thrips and Aphids"
+bollworm,Cotton,Insecticide,"Jassids, Whitefly, Thrips, Aphids, Pink bollworm"
+whitefly,Cotton,Insecticide,"Jassids, Whitefly, Thrips, Aphids, Pink bollworm"
+whitefly,Chilli,Insecticide,"Thrips, Mites, Whitefly, Fruit borer"
+brown plant hopper,Rice,Insecticide,"Stem borer, Leaf Folder, Brown Plant Hopper"
+stem borer,Rice,Insecticide,"Stem borer, Leaf Folder, Brown Plant Hopper"
+stem borer,Rice,Insecticide,"Stem borer, Leaf folder Fruit borer:"
+army worm,Maize,Insecticide,Fall Army Worm: Spodoptera frugiperda Stem borer: Chilo partellus / Sesamia inferans
+stem borer,Maize,Insecticide,Fall Army Worm: Spodoptera frugiperda Stem borer: Chilo partellus / Sesamia inferans
+bollworm,Cotton,Insecticide,Pectinophora gossypiella Leaf worm: Spodoptera litura American Bollworm: Helicoverpa armigera Thrips:
+bollworm,Cotton,Insecticide,"Jassids, Thrips, Bollworms"
+stem borer,Rice,Insecticide,Yellow stem Borer Leaf Folder
+bollworm,Cotton,Insecticide,"American bollworm, Spotted bollworm, Jassids"
+Yellow Mite,Chilli,Insecticide,"dorsalis ), Black thrips Thrips parvispinus Fruit borer (Helicoverpa armigera) and yellow mites Polyphagotarsonemus"
+brown plant hopper,Rice,Insecticide,"Brown plant hopper, Leaf folder"
+whitefly,Cotton,Insecticide,"Thrips, Mites and Whitefly"
+whitefly,Cotton,Insecticide,Thrips ( Thrips tabaci Leaf hopper Amrasca devastans Whitefly Bemisia tabaci Aphid Aphis gossypii
+whitefly,Chilli,Insecticide,Mites & Whitefly
+brown plant hopper,Rice,Insecticide,Brown Plant Hopper white Backed Plant Hopper
+white backed plant hopper,Rice,Insecticide,Brown Plant Hopper white Backed Plant Hopper
+brown plant hopper,Rice,Insecticide,"Brown plant hopper, White backed Plant hopper, Green leaf hopper and Leaf folder"
+white backed plant hopper,Rice,Insecticide,"Brown plant hopper, White backed Plant hopper, Green leaf hopper and Leaf folder"
+brown plant hopper,Rice,Insecticide,Brown plant hopper (Nilparvata lugens White backed plant hoppers ( Sogatella furcifera
+white backed plant hopper,Rice,Insecticide,Brown plant hopper (Nilparvata lugens White backed plant hoppers ( Sogatella furcifera
+brown plant hopper,Rice,Insecticide,"Brown Plant Hopper, white Backed Plant Hopper, Green Leaf Hopper, Rice Ear Head"
+white backed plant hopper,Rice,Insecticide,"Brown Plant Hopper, white Backed Plant Hopper, Green Leaf Hopper, Rice Ear Head"
+bollworm,Cotton,Insecticide,"Aphids , Jassids, thrips, whitefly & Pink Bollworm"
+whitefly,Cotton,Insecticide,"Aphids , Jassids, thrips, whitefly & Pink Bollworm"
+red spider,Brinjal,Insecticide,"Aphids, Thrips, Whitefly, red Spider Mites, Shoot borer and fruit borer"
+whitefly,Brinjal,Insecticide,"Aphids, Thrips, Whitefly, red Spider Mites, Shoot borer and fruit borer"
+army worm,Maize,Insecticide,latus Fall Army Worm and benzoate Stem borer Lufenuron
+stem borer,Maize,Insecticide,latus Fall Army Worm and benzoate Stem borer Lufenuron
+whitefly,Cotton,Insecticide,"Whiteflies, Jassids, Thrips, Aphids and Pink Boll Worm"
+Yellow Mite,Chilli,Insecticide,"Yellow Mites, Thrips and Fruit Borer"
+whitefly,Okra,Insecticide,"Aphid ( Aphis gossypii ), Jassid Amrasca devastans Whitefly ( Bemisia tabaci), Shoot and fruit borer ( Earias vittela)"
+Pod borer,Green gram,Insecticide,Pod borer ( Helicoverpa armigera ) and Leaf hopper Empoasca kerri
+red spider,Tea,Insecticide,"Red Spider Mite, Purple Mite, Scarlet Mite"
+red spider,Tomato,Insecticide,Red Spider mite Tetranychus urticae Whitefly ( Bemisia tabaci
+whitefly,Tomato,Insecticide,Red Spider mite Tetranychus urticae Whitefly ( Bemisia tabaci
+red spider,Tea,Insecticide,Red Spider mite Oligonychus coffeae Mosquito Bug Helopeltis theivora
+whitefly,Cotton,Insecticide,Whitefly and Mites
+brown plant hopper,Rice,Insecticide,"Brown plant hopper, Green leaf hopper & White Backed Plant Hopper"
+white backed plant hopper,Rice,Insecticide,"Brown plant hopper, Green leaf hopper & White Backed Plant Hopper"
+bollworm,Cotton,Insecticide,Jassids ( Amrasca bigutulla bigutulla thrips ( Thrips tabaci Pink bollworm Pectinophora gossipiella
+bollworm,Cotton,Insecticide,"Thrips, Leaf hoppers, Aphids & Pink bollworm"
+whitefly,Tomato,Insecticide,"Thrips, Whitefly & Fruit borer Helicoverpa armigera"
+brown plant hopper,Rice,Insecticide,"Yellow stem borer, Leaf folder, Brown plant hopper"
+stem borer,Rice,Insecticide,"Yellow stem borer, Leaf folder, Brown plant hopper"
+Pod borer,Chickpea,Insecticide,Deltamethrin Pod borer
+whitefly,Chilli,Insecticide,"aphids, whitefly, thrips, mites, tobacco caterpillar and fruit borer"
+whitefly,Cotton,Insecticide,"Aphid, Jassids, Whitefly"
+bollworm,Cotton,Insecticide,"Aphids, Jassids, Thrips Pink bollworm"
+stem borer,Cotton,Insecticide,Jassids and Thrips Yellow Stem Borer
+brown plant hopper,Rice,Insecticide,"Scirpophaga incertulas ), Leaf Folder Cnaphalocrocis medinalis ), Brown Plant Hopper ( Nilparvata"
+brown plant hopper,Rice,Insecticide,"Brown Plant Hopper, Green Leaf Hopper White Backed Plant Hopper"
+white backed plant hopper,Rice,Insecticide,"Brown Plant Hopper, Green Leaf Hopper White Backed Plant Hopper"
+whitefly,Okra,Insecticide,"Aphids, Jassids, Thrips, Whitefly, Mites and"
+bollworm,Cotton,Insecticide,"Aphid, Jassid, thrips, whitefly, mealy bug and bollworm"
+whitefly,Cotton,Insecticide,"Aphid, Jassid, thrips, whitefly, mealy bug and bollworm"
+brown plant hopper,Rice,Insecticide,"Brown plant hopper, green leaf hopper, stem borer and leaf folder"
+stem borer,Rice,Insecticide,"Brown plant hopper, green leaf hopper, stem borer and leaf folder"
+whitefly,Chilli,Insecticide,Fruit borer ( Helicoverpa armigera Thrips ( Scirtothrips dorsalis ) Whitefly Bemisia tabaci
+whitefly,Brinjal,Insecticide,"Shoot and Fruit Borer Leucinodes orbonalis Whitefly ( Bemisia tabaci ), Jassid ( Amrasca bigutulla bigutulla"
+army worm,Maize,Insecticide,Fall army worm Spodoptera frugiperda stem borer ( Chilo partellus
+stem borer,Maize,Insecticide,Fall army worm Spodoptera frugiperda stem borer ( Chilo partellus
+Pod borer,Soybean,Insecticide,Stem fly Melanagromyza sojae pod borer ( Chrysodeixis acuta ) and Semi looper Helicoverpa armigera
+red spider,Brinjal,Insecticide,biguttula biguttula Thrips Thrips palmi Fruit & shoot Borer Leucinodes orbonalis Red spider mite Tetranychus urticae Whitefly Bemisia
+whitefly,Brinjal,Insecticide,biguttula biguttula Thrips Thrips palmi Fruit & shoot Borer Leucinodes orbonalis Red spider mite Tetranychus urticae Whitefly Bemisia
+Yellow Mite,Chilli,Insecticide,"Thrips Scirtothrips dorsalis, Fruit borer Helicovepra armigera, Tobacco caterpillar Spodoptera litura Yellow mite Polyphagotarsonemus latus"
+stem borer,Rice,Insecticide,"Stem borer, Hispa, Plant hopper, Gundhi bug"
+bollworm,Cotton,Insecticide,"Jassids, Whitefly, Bollworms"
+whitefly,Cotton,Insecticide,"Jassids, Whitefly, Bollworms"
+whitefly,Tomato,Insecticide,Whitefly and fruit borer
+brown plant hopper,Rice,Insecticide,"Brown plant hopper, yellow stem borer and leaf folder"
+stem borer,Rice,Insecticide,"Brown plant hopper, yellow stem borer and leaf folder"
+brown plant hopper,Rice,Insecticide,"Stem borer, Brown plant hopper, Green leaf hopper, Whorl maggot"
+stem borer,Rice,Insecticide,"Stem borer, Brown plant hopper, Green leaf hopper, Whorl maggot"
+stem borer,Rice,Insecticide,"Rice stem borer (Scirpophaga incertulas), Leaf folder (Cnaphalocrocis medinalis)"
+bollworm,Groundnut,Insecticide,"Tobacco caterpillar (Spodoptera litura), American bollworm Helicoverpa armigera ) and Groundnut leaf miner (Aproaerema modicella)"
+stem borer,Rice,Insecticide,Stem borer Scirpophaga incertulas ) Leaf folder Cnaphalocrocis medinalis
+Pod borer,Chilli,Insecticide,"Gram Pod Borer Helicoverpa armigera ), Tobacco Caterpillar ( Spodoptera litura"
+Pod borer,Pigeon pea,Insecticide,Gram Pod Borer Helicoverpa armigera
+Pod borer,Chickpea,Insecticide,Gram pod borer Helicoverpa armigera
+Pod borer,Pea,Insecticide,Pod borer complex Helicoverpa
+Pod borer,Chickpea,Insecticide,Black gram pod borer complex Etiella zinckenella Spodoptera litura and Maruca vitrata
+Pod borer,Pigeon pea,Insecticide,"Pod borer Helicoverpa armigera ), Leaf hopper (Empoasca kerri)"
+brown plant hopper,Rice,Insecticide,Brown plant hopper Nilaparvata lugens and White backed plant hopper Sogatella furcifera
+white backed plant hopper,Rice,Insecticide,Brown plant hopper Nilaparvata lugens and White backed plant hopper Sogatella furcifera
+brown plant hopper,Rice,Insecticide,"Yellow Stem Borer, Leaf Folder and Brown Plant Hopper"
+stem borer,Rice,Insecticide,"Yellow Stem Borer, Leaf Folder and Brown Plant Hopper"
+bollworm,Cotton,Insecticide,Bollworm complex
+stem borer,Rice,Insecticide,Yellow stem borer Scirpophaga incertulas ) and Leaf folder ( Cnaphalocrocis medinalis
+whitefly,Cotton,Insecticide,"Pectinophora gossipiella ), Thrips Thrips tabaci ), Aphids Aphis gossypii Jassids ( Amrasca biguttula ) and Whitefly"
+whitefly,Brinjal,Insecticide,"Whitefly, Mites Tetranychus urticae Fruit & Shoot Borer"
+bollworm,Cotton,Insecticide,"Aphids, thrips, Leafhopper, Whitefly, Bollworm"
+whitefly,Cotton,Insecticide,"Aphids, thrips, Leafhopper, Whitefly, Bollworm"
+red spider,Tea,Insecticide,Red spider Mites
+Yellow Mite,Chilli,Insecticide,Yellow Mite
+brown plant hopper,Rice,Insecticide,Brown plant hopper (Nilaparvata lugens)
+brown plant hopper,Rice,Insecticide,"Stem Borer, Brown Plant Hopper, White"
+stem borer,Rice,Insecticide,"Stem Borer, Brown Plant Hopper, White"
+brown plant hopper,Rice,Insecticide,"Brown plant hopper (Nilaparvata lugens), and diseases viz., Sheath blight, Brown spot, Blast, and Glume discoloration (Dirty"
+whitefly,Cotton,Insecticide,Whiteflies and Jassids
+white backed plant hopper,Rice,Insecticide,"(Nilaparvata lugens), white backed plant hopper ( Sogatella furcifera ), and blast disease"
+stem borer,Rice,Insecticide,"Hopper, White Backed Plant Hopper, Green Leaf Hopper, Yellow Stem Borer, Leaf Folder Diseases: Sheath"
+white backed plant hopper,Rice,Insecticide,"Hopper, White Backed Plant Hopper, Green Leaf Hopper, Yellow Stem Borer, Leaf Folder Diseases: Sheath"
+brown plant hopper,Rice,Insecticide,"Brown plant hopper, White backed plant hopper, Green leafhopper"
+white backed plant hopper,Rice,Insecticide,"Brown plant hopper, White backed plant hopper, Green leafhopper"
+brown plant hopper,Rice,Insecticide,"Yellow stem borer, Leaf folder, Brown Plant Hopper (BPH), Sheath Blight, Leaf blast"
+stem borer,Rice,Insecticide,"Yellow stem borer, Leaf folder, Brown Plant Hopper (BPH), Sheath Blight, Leaf blast"
+bollworm,Cotton,Insecticide,Bollworms Whitefly
+whitefly,Cotton,Insecticide,Bollworms Whitefly
+whitefly,Brinjal,Insecticide,"Whitefly, Shoot & fruit borer"
+whitefly,Okra,Insecticide,"Whitefly, Fruit borer"
+whitefly,Chilli,Insecticide,"Whitefly, Fruit borer"
+whitefly,Cotton,Insecticide,"Whitefly ( Bemisia tabaci ), Thrips Thrips tabaci Jassid ( Amrasca biguttula biguttula Aphid ( Aphis g ossypi"
+whitefly,Chilli,Insecticide,"Whitefly ( Bemisia tabaci ), Thrips Thrips tabaci ) and Mites Polyphagotarsonem us latus"
+whitefly,Chilli,Insecticide,"Yellow mites, Thrips, whitefly, fruit borer"
+Yellow Mite,Chilli,Insecticide,"Yellow mites, Thrips, whitefly, fruit borer"
+whitefly,Brinjal,Insecticide,"Whitefly, Shoot & Fruit Borer"
+whitefly,Soybean,Insecticide,Whitefly
+whitefly,Green gram,Insecticide,Whitefly
+whitefly,Cotton,Insecticide,"Whitefly, Jassids, Thrips and Aphids"
+bollworm,Cotton,Bio-insecticide,"White fly, Bollworms"
+stem borer,Rice,Bio-insecticide,"Thrips, Stem borer"
+brown plant hopper,Rice,Bio-insecticide,"Brown plant hopper, Leaf folder"
+bollworm,Cotton,Bio-insecticide,American bollworm
+red spider,Tea,Bio-insecticide,Thrips Red spider mites
+bollworm,Cotton,Bio-insecticide,"Bollworm Helicoverpa armigera ), Aphids"
+stem borer,Rice,Bio-insecticide,"Leaf roller, Stem borer"
+brown plant hopper,Rice,Bio-insecticide,Brown plant hopper
+Pod borer,Chickpea,Bio-insecticide,Pod borer Helicoverpa armigera
+Pod borer,Chickpea,Bio-insecticide,Pod borer
+bollworm,Cotton,Bio-insecticide,American Bollworm Spotted Bollworm
+Pod borer,Chickpea,Bio-insecticide,Chick pea pod borer Helicoverpa armigera
+Pod borer,Chickpea,Bio-insecticide,"Gram pod borer Helicoverpa armigera var. krustaki, Serotype H"
+bollworm,Cotton,Bio-insecticide,"IU/mg min Trichoplusia vi IU/mg min Helicoverpa armigera IU/mg min Spodoptera exiqua Bollworms, Spodoptera"
+stem borer,Rice,Bio-insecticide,Stem borer Leaf folder
+bollworm,Cotton,Bio-insecticide,Bollworms
+bollworm,Cotton,Bio-insecticide,Bollworm
+bollworm,Okra,Bio-insecticide,bollworm
+army worm,Maize,Bio-insecticide,Fall army worm Spodoptera frugiperda
+whitefly,Coconut,Bio-insecticide,Rugose spiraling whitefly
+brown plant hopper,Rice,Bio-insecticide,Brown plant hopper Nilapavata lungens
+brown plant hopper,Rice,Bio-insecticide,Brown Plant Hopper Nilparvata lugens
+Mealybug,Citrus,Bio-insecticide,Mealybug Planococcus citri
+white backed plant hopper,Rice,Bio-insecticide,White backed plant hopper Sogotella
+Pod borer,Chickpea,Bio-insecticide,Helicoverpa armigera Pod borer Helicoverpa armigera
+stem borer,Rice,Fungicide,Yellow Stem Borer and Sheath Blight
+brown plant hopper,Rice,Fungicide,"Sheath blight, Blast (leaf and neck), Brown plant hopper, green leaf"

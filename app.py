@@ -27,6 +27,7 @@ PROTECTION_CATALOG = ROOT / "crop_protection_catalog.csv"
 BRAND_COMPARISON_CATALOG = ROOT / "crop_brand_comparisons.csv"
 ADVISORY_GUIDANCE = ROOT / "crop_advisory_guidance.csv"
 MUP_USE_CATALOG = ROOT / "mup_registered_uses.csv"
+DATASET_PEST_MATCHES = ROOT / "dataset_pest_name_matches.csv"
 FERTILIZER_PRODUCT_CATALOG = ROOT / "fertilizer_product_catalog.csv"
 USER_DB = ROOT / "app_users.sqlite3"
 PASSWORD_ROUNDS = 310_000
@@ -185,6 +186,8 @@ HINDI = {
     "Example: fruit borer or powdery mildew": "उदाहरण: फल छेदक या चूर्णिल आसिता",
     "Registered composition matches": "पंजीकृत घटक से मेल",
     "Other MUP-registered composition options ({count})": "अन्य MUP-पंजीकृत घटक विकल्प ({count})",
+    "Dataset pest name (optional)": "डेटासेट में कीट का नाम (वैकल्पिक)",
+    "Type a name": "नाम लिखें",
     "This is an MUP registered-use match, not an efficacy ranking. The MUP confirms crop and target uses; it does not name commercial brands or compare their effectiveness.": "यह MUP में पंजीकृत उपयोग से मेल है, प्रभावशीलता की रैंकिंग नहीं। MUP फसल और लक्षित कीट/रोग के उपयोग की पुष्टि करता है; इसमें व्यावसायिक ब्रांड नाम या उनकी तुलना नहीं दी गई है।",
     "MUP registered composition": "MUP में पंजीकृत घटक",
     "MUP source": "MUP स्रोत",
@@ -1538,6 +1541,21 @@ MUP_USE_COLUMNS = {
 }
 
 
+def load_dataset_pest_matches() -> pd.DataFrame:
+    """Load pest-name vocabulary cross-referenced to existing crop-specific MUP rows."""
+    columns = ["pest_name", "crop", "category", "target_issue"]
+    if not DATASET_PEST_MATCHES.exists():
+        return pd.DataFrame(columns=columns)
+    try:
+        matches = pd.read_csv(DATASET_PEST_MATCHES, dtype=str).fillna("")
+    except (OSError, pd.errors.ParserError, UnicodeDecodeError):
+        return pd.DataFrame(columns=columns)
+    if not set(columns).issubset(matches.columns):
+        return pd.DataFrame(columns=columns)
+    complete = matches[columns].apply(lambda column: column.astype(str).str.strip().ne("")).all(axis=1)
+    return matches.loc[complete, columns].drop_duplicates().copy()
+
+
 def load_mup_registered_uses() -> pd.DataFrame:
     """Read crop-specific active compositions parsed from the supplied MUP tables."""
     if not MUP_USE_CATALOG.exists():
@@ -1738,6 +1756,7 @@ def render_protection_advisor(crops: list[str], default_crop: str, profile: dict
     fertilizer_products = load_fertilizer_product_catalog()
     mup_uses = load_mup_registered_uses()
     brand_comparisons = load_brand_comparisons()
+    dataset_pest_matches = load_dataset_pest_matches()
     if catalog_error:
         st.error(catalog_error)
     crop_options = sorted(set(str(crop) for crop in crops) | set(mup_uses.get("crop", pd.Series(dtype=str)).tolist()), key=str.casefold)
@@ -1778,11 +1797,27 @@ def render_protection_advisor(crops: list[str], default_crop: str, profile: dict
         target_issue = next((key for key, label in issue_labels.items() if label == issue_choice_label), issue_choice_label)
         other_issue = target_issue == "Other (describe)"
         if other_issue:
-            target_issue = st.text_input(
-                tr("For Other, enter the pest or disease name"),
-                placeholder=tr("Example: fruit borer or powdery mildew"),
-                key="advisor_custom_issue",
-            ).strip()
+            known_pests = dataset_pest_matches[
+                dataset_pest_matches["crop"].str.strip().str.casefold().eq(crop.strip().casefold())
+                & dataset_pest_matches["category"].str.strip().str.casefold().eq(selected_category.casefold())
+            ]["pest_name"].drop_duplicates().tolist() if not dataset_pest_matches.empty else []
+            if known_pests:
+                pest_choice = st.selectbox(
+                    tr("Dataset pest name (optional)"),
+                    [tr("Type a name")] + sorted(known_pests, key=str.casefold),
+                    key="advisor_dataset_pest_name",
+                )
+            else:
+                pest_choice = tr("Type a name")
+            if pest_choice == tr("Type a name"):
+                target_issue = st.text_input(
+                    tr("For Other, enter the pest or disease name"),
+                    placeholder=tr("Example: fruit borer or powdery mildew"),
+                    key="advisor_custom_issue",
+                ).strip()
+            else:
+                target_issue = pest_choice
+                st.session_state.pop("advisor_custom_issue", None)
         else:
             st.session_state.pop("advisor_custom_issue", None)
     else:
