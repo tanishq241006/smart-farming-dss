@@ -65,6 +65,9 @@ HINDI = {
     "Variety": "किस्म",
     "Latest data date": "नवीनतम डेटा की तारीख",
     "Latest available report date": "नवीनतम उपलब्ध रिपोर्ट की तारीख",
+    "Last 30 days price trend": "पिछले 30 दिनों का भाव रुझान",
+    "Reported state-average modal prices from the Mandi API; dates follow published mandi arrivals.": "मंडी API के रिपोर्ट किए गए राज्य-औसत भाव; तारीख़ें मंडी में प्रकाशित आवक रिपोर्ट के अनुसार हैं।",
+    "Live 30-day history is unavailable. Showing only the saved price dates.": "लाइव 30-दिन का इतिहास उपलब्ध नहीं है। केवल सहेजी गई भाव तारीख़ें दिखाई जा रही हैं।",
     "Price source": "भाव का स्रोत",
     "Mandi API": "मंडी API",
     "Bundled snapshot": "संग्रहीत रिपोर्ट",
@@ -1108,6 +1111,33 @@ def get_current_dashboard_prices(commodity: str, selected_states: list[str], sel
     return historical.iloc[0:0].assign(**{"Price source": pd.Series(dtype=str)})
 
 
+def get_dashboard_price_history(commodity: str, selected_states: list[str], from_date: str,
+                                to_date: str) -> pd.DataFrame:
+    """Load the API's published state-average modal prices for the selected month."""
+    try:
+        supported_states = set(get_mandi_api_states())
+    except (HTTPError, URLError, TimeoutError, json.JSONDecodeError, ValueError):
+        return pd.DataFrame()
+    histories = []
+    for state in selected_states:
+        if state not in supported_states:
+            continue
+        try:
+            history, _ = get_mandi_api_history(state, commodity, None, from_date, to_date)
+        except (HTTPError, URLError, TimeoutError, json.JSONDecodeError, ValueError):
+            continue
+        if history.empty:
+            continue
+        history = history.copy()
+        history["State"] = state
+        histories.append(history)
+    if not histories:
+        return pd.DataFrame()
+    result = pd.concat(histories, ignore_index=True, sort=False)
+    result = result.dropna(subset=["Arrival Date", "Modal Price"])
+    return result.sort_values(["Arrival Date", "State"])
+
+
 def build_daily_price_changes(current: pd.DataFrame, previous: pd.DataFrame) -> tuple[pd.DataFrame, pd.Timestamp | None]:
     """Compare like-for-like mandi, variety, and grade price reports across two dates."""
     if current.empty or previous.empty:
@@ -2043,26 +2073,54 @@ def render_dashboard() -> None:
     with st.expander(tr("Latest published mandi prices"), expanded=True):
         render_live_price_feed(selected_commodity, commodity_options, profile, weather_factor)
 
-    history_data = df
-    if df["Arrival_Date"].nunique() < 2 and PRIOR_DAY_DATA.exists():
-        try:
-            prior_day = load_data(None, str(PRIOR_DAY_DATA))
-            history_data = pd.concat([prior_day, df], ignore_index=True)
-        except (OSError, pd.errors.ParserError, ValueError):
-            history_data = df
-    st.subheader(tr("Market price trend"))
-    st.caption(tr("Average reported modal price in ₹/quintal for the selected markets. This shows historical observations, not a forecast."))
-    history_filtered = history_data[history_data["Commodity"] == selected_commodity]
-    history_filtered = history_filtered[history_filtered["State"].isin(selected_states)]
-    history_filtered = history_filtered[history_filtered["District"].isin(selected_districts)]
-    if selected_varieties is not None and "Variety" in history_filtered:
-        history_filtered = history_filtered[history_filtered["Variety"].isin(selected_varieties)]
-    date_count = history_filtered["Arrival_Date"].nunique()
-    if date_count < 2:
-        st.info(tr("Historical chart appears when multiple reporting dates are available."))
+    st.subheader(tr("Last 30 days price trend"))
+    today = datetime.now().date()
+    history_start = today - timedelta(days=30)
+    api_history = get_dashboard_price_history(
+        selected_commodity, selected_states, history_start.isoformat(), today.isoformat(),
+    )
+    if not api_history.empty:
+        st.caption(tr("Reported state-average modal prices from the Mandi API; dates follow published mandi arrivals."))
+        history = api_history.groupby(["Arrival Date", "State"], as_index=False)["Modal Price"].mean()
+        history_chart = px.line(
+            history, x="Arrival Date", y="Modal Price", color="State", markers=True,
+            title=tr("Last 30 days price trend"),
+        )
+        history_chart.update_layout(
+            xaxis_title=tr("Mandi report date"), yaxis_title=tr("Modal price (₹/quintal)"),
+            template="plotly_dark" if dark_mode else "plotly_white",
+        )
+        st.plotly_chart(history_chart, use_container_width=True)
     else:
-        history = history_filtered.groupby("Arrival_Date", as_index=False)["Modal Price"].mean()
-        st.markdown(historical_price_line(history, dark_mode), unsafe_allow_html=True)
+        st.caption(tr("Live 30-day history is unavailable. Showing only the saved price dates."))
+        history_data = df
+        if df["Arrival_Date"].nunique() < 2 and PRIOR_DAY_DATA.exists():
+            try:
+                prior_day = load_data(None, str(PRIOR_DAY_DATA))
+                history_data = pd.concat([prior_day, df], ignore_index=True)
+            except (OSError, pd.errors.ParserError, ValueError):
+                history_data = df
+        history_filtered = history_data[history_data["Commodity"] == selected_commodity]
+        history_filtered = history_filtered[history_filtered["State"].isin(selected_states)]
+        history_filtered = history_filtered[history_filtered["District"].isin(selected_districts)]
+        history_filtered = history_filtered[
+            history_filtered["Arrival_Date"].between(pd.Timestamp(history_start), pd.Timestamp(today))
+        ]
+        if selected_varieties is not None and "Variety" in history_filtered:
+            history_filtered = history_filtered[history_filtered["Variety"].isin(selected_varieties)]
+        if history_filtered["Arrival_Date"].nunique() < 2:
+            st.info(tr("Historical chart appears when multiple reporting dates are available."))
+        else:
+            history = history_filtered.groupby("Arrival_Date", as_index=False)["Modal Price"].mean()
+            history_chart = px.line(
+                history, x="Arrival_Date", y="Modal Price", markers=True,
+                title=tr("Last 30 days price trend"),
+            )
+            history_chart.update_layout(
+                xaxis_title=tr("Mandi report date"), yaxis_title=tr("Modal price (₹/quintal)"),
+                template="plotly_dark" if dark_mode else "plotly_white",
+            )
+            st.plotly_chart(history_chart, use_container_width=True)
 
     st.caption(tr("Decision support only. Market prices vary; verify current prices with the selected mandi."))
 
